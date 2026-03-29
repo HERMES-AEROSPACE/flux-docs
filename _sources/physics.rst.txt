@@ -1,0 +1,144 @@
+=================
+Physics & Theory
+=================
+
+.. TODO: Populate detailed derivations from thesis and papers.
+
+This section describes the physical models and mathematical formulations
+implemented in FLUX.
+
+
+Governing Equation
+==================
+
+FLUX solves the Helmholtz equation in the frequency domain for the electric
+field induced by RF coils:
+
+.. math::
+
+   \nabla \times \left(\frac{1}{\mu} \nabla \times \mathbf{E}\right)
+   + \left(i\omega\sigma - \omega^2\varepsilon\right)\mathbf{E}
+   = -i\omega\mathbf{J}_s
+
+where:
+
+- :math:`\mathbf{E}` is the complex electric field amplitude
+- :math:`\mu` is the magnetic permeability
+- :math:`\sigma` is the electrical conductivity (from the flow solver)
+- :math:`\omega = 2\pi f` is the angular frequency of the RF coil
+- :math:`\varepsilon` is the electric permittivity
+- :math:`\mathbf{J}_s` is the source current density from the coil
+
+
+2D Axisymmetric Formulation
+============================
+
+.. TODO: Detailed derivation from thesis.
+
+In 2D axisymmetric coordinates :math:`(z, r)`, the azimuthal electric field
+:math:`E_\theta` is a scalar. The weak form reads:
+
+Find :math:`E \in H^1` such that for all test functions :math:`v`:
+
+.. math::
+
+   \langle r\,\nabla E, \nabla v \rangle
+   + \langle \tfrac{1}{r}\,E, v \rangle
+   + i\langle \omega\mu r\,\sigma\,E, v \rangle
+   = -i\langle \omega\mu r\,J_s, v \rangle
+
+The :math:`r` and :math:`1/r` metric terms arise from the cylindrical
+coordinate Jacobian.
+
+
+3D Formulation
+==============
+
+.. TODO: Detailed derivation from thesis.
+
+In 3D, the electric field :math:`\mathbf{E}` is a vector in :math:`H(\text{curl})`.
+The weak form reads:
+
+Find :math:`\mathbf{E} \in H(\text{curl})` such that for all test functions :math:`\mathbf{v}`:
+
+.. math::
+
+   \left\langle \frac{1}{\omega\mu}\,\nabla\times\mathbf{E},\,
+   \nabla\times\mathbf{v} \right\rangle
+   + i\langle \sigma\,\mathbf{E}, \mathbf{v} \rangle
+   = -i\langle \mathbf{J}_s, \mathbf{v} \rangle
+
+This is the standard frequency-domain curl-curl formulation using Nedelec
+(edge) elements.
+
+
+Computed Output Quantities
+==========================
+
+Joule Heating
+-------------
+
+.. math::
+
+   Q_J = \frac{1}{2}\,\text{Re}\!\left(\sigma^*\,|\mathbf{E}|^2\right)
+
+Volumetric heat source coupled back to the flow solver.
+
+
+Lorentz Force
+-------------
+
+.. math::
+
+   \mathbf{F}_L = \frac{1}{2}\,\text{Re}\!\left(\mathbf{J} \times \mathbf{B}^*\right)
+
+Body force coupled back to the momentum equation.
+
+
+Magnetic Field
+--------------
+
+.. math::
+
+   \mathbf{B} = \frac{1}{i\omega}\,\nabla \times \mathbf{E}
+
+
+Coil Models
+===========
+
+.. TODO: Add details from thesis.
+
+Point-Source Model (2D)
+-----------------------
+
+Each coil is represented as a delta-function current source at a specified
+:math:`(z, r)` position. Used by ``flux2D``.
+
+
+Helical Coil Model (3D)
+------------------------
+
+A parametric helical coil with finite circular cross-section. The current
+density is defined along the tangent direction of the helix. Used by ``flux3D``.
+
+
+Power Scaling
+=============
+
+After the initial solve, the computed total Joule heating is compared to the
+user-specified target power. The electric field is scaled by:
+
+.. math::
+
+   \gamma = \sqrt{\frac{P_\text{target}}{P_\text{computed}}}
+
+This ensures the simulation matches the desired power deposition.
+
+
+References
+==========
+
+.. TODO: Add bibliography entries.
+
+- [1] Placeholder — thesis reference
+- [2] Placeholder — journal paper reference

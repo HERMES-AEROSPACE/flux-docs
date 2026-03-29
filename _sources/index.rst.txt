@@ -1,0 +1,57 @@
+.. FLUX documentation master file
+
+======================================================
+FLUX — Electromagnetic Solver for ICP Simulations
+======================================================
+
+**FLUX** is a mixed finite element electromagnetic solver for inductively
+coupled plasma (ICP) simulations. It solves the frequency-domain Helmholtz
+equation for the complex electric field amplitude induced by RF coils in an
+ICP torch, computing Joule heating and Lorentz force source terms for
+coupling to the flow solver.
+
+Built on the `MFEM <https://mfem.org>`_ library, FLUX is part of the
+HERMES-AEROSPACE multi-physics simulation framework, coupled with HEGEL
+(fluid solver) and MURP (radiation solver) via preCICE.
+
+.. note::
+
+   FLUX is developed by the CHESS group at the University of California,
+   Irvine as part of the HERMES-AEROSPACE project.
+
+
+.. toctree::
+   :maxdepth: 2
+   :caption: User Documentation
+
+   getting_started
+   user_guide
+
+.. toctree::
+   :maxdepth: 2
+   :caption: Theory & Physics
+
+   overview
+   physics
+
+.. toctree::
+   :maxdepth: 2
+   :caption: Developer Documentation
+
+   architecture
+   coupling
+   development
+
+.. toctree::
+   :maxdepth: 1
+   :caption: API Documentation
+
+   api_reference
+   api_doxygen
+
+
+Indices and Tables
+==================
+
+* :ref:`genindex`
+* :ref:`search`

@@ -1,0 +1,73 @@
+=============
+API Reference
+=============
+
+.. TODO: Add hand-written API documentation for key classes and functions.
+
+This section provides an overview of the FLUX C++ API. For auto-generated
+documentation from source comments, see :doc:`api_doxygen`.
+
+
+Solver Main Functions
+=====================
+
+.. TODO: Document main() entry points and key functions.
+
+``flux2D.cpp``
+   Main entry point for the 2D axisymmetric solver. Handles command-line
+   parsing, mesh loading, FE space setup, sesquilinear form assembly, solve,
+   post-processing, and ParaView output.
+
+``flux3D.cpp``
+   Main entry point for the 3D solver. Same structure as flux2D but with
+   Nedelec elements and curl-curl formulation.
+
+
+Coefficient Classes
+===================
+
+.. TODO: Document each coefficient class with constructor signatures.
+
+flux2D_solver.hpp
+-----------------
+
+``JouleHeatingCoefficient``
+   Computes :math:`Q_J = \frac{1}{2}\sigma(E_\text{re}^2 + E_\text{im}^2)`.
+
+``BreCoefficient`` / ``BimCoefficient``
+   Real and imaginary parts of the magnetic field :math:`\mathbf{B}` in 2D
+   axisymmetric coordinates.
+
+``LorentzFzCoefficient`` / ``LorentzFrCoefficient``
+   Axial and radial components of the Lorentz force.
+
+flux3D_solver.hpp
+-----------------
+
+``MeshDependentCoefficient``
+   Returns different coefficient values depending on mesh region.
+
+``LorentzFxCoefficient`` / ``LorentzFyCoefficient`` / ``LorentzFzCoefficient``
+   3D Lorentz force components via cross product :math:`\frac{1}{2}\sigma\,\text{Re}(\mathbf{E}\times\mathbf{B}^*)`.
+
+
+Coupling Classes
+================
+
+.. TODO: Document PreciceAdapter and VolumeCouplingCoefficient.
+
+``PreciceAdapter`` (``precice_adapter.hpp``)
+   Wrapper around ``precice::SolverInterface``. Manages mesh registration,
+   data exchange, and coupling loop control.
+
+``VolumeCouplingCoefficient`` (``flux2D.hpp`` / ``flux3D.hpp``)
+   Provides :math:`\sigma` received from preCICE as an MFEM ``Coefficient``.
+
+
+Utility Classes
+===============
+
+``mfem_coefficients.hpp``
+   Lambda-based wrappers for MFEM ``Coefficient``, ``VectorCoefficient``,
+   and ``MatrixCoefficient``. Allow defining coefficients inline with C++
+   lambdas instead of subclassing.

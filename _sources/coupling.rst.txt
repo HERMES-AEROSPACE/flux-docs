@@ -1,0 +1,134 @@
+==========================
+preCICE Coupling Interface
+==========================
+
+.. TODO: Populate with detailed coupling documentation.
+
+
+Overview
+========
+
+FLUX couples to the flow solver (HEGEL) and radiation solver (MURP) via
+`preCICE <https://precice.org>`_, a partitioned multi-physics coupling library.
+The coupling exchanges volumetric field data at element centroids.
+
+
+Exchanged Quantities
+====================
+
+FLUX receives
+-------------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 25 25 50
+
+   * - Field
+     - Type
+     - Description
+   * - ``Sigma``
+     - Scalar
+     - Electrical conductivity :math:`\sigma` [S/m] from HEGEL
+
+FLUX sends
+----------
+
+**flux2D:**
+
+.. list-table::
+   :header-rows: 1
+   :widths: 25 25 50
+
+   * - Field
+     - Type
+     - Description
+   * - ``JouleHeating``
+     - Scalar
+     - Volumetric heat source :math:`Q_J` [W/m³]
+   * - ``AxialLorentzForce``
+     - Scalar
+     - Axial (z) component of Lorentz force [N/m³]
+   * - ``RadialLorentzForce``
+     - Scalar
+     - Radial (r) component of Lorentz force [N/m³]
+
+**flux3D:**
+
+.. list-table::
+   :header-rows: 1
+   :widths: 25 25 50
+
+   * - Field
+     - Type
+     - Description
+   * - ``JouleHeating``
+     - Scalar
+     - Volumetric heat source :math:`Q_J` [W/m³]
+   * - ``LorentzForceX``
+     - Scalar
+     - X-component of Lorentz force [N/m³]
+   * - ``LorentzForceY``
+     - Scalar
+     - Y-component of Lorentz force [N/m³]
+   * - ``LorentzForceZ``
+     - Scalar
+     - Z-component of Lorentz force [N/m³]
+
+
+PreciceAdapter Class
+====================
+
+.. TODO: Document adapter API from precice_adapter.hpp.
+
+The ``PreciceAdapter`` class (``precice_adapter.hpp``) wraps the preCICE
+``SolverInterface`` and manages:
+
+- Mesh vertex registration at element centroids
+- Data read/write for scalar and vector fields
+- Time-stepping and coupling loop control (``Advance()``, ``IsCouplingOngoing()``)
+
+
+Coupling Mesh
+=============
+
+.. TODO: Add details on centroid mapping.
+
+The coupling mesh is defined by element centroids within the coupling region
+(``r <= cr`` and ``cls <= z <= cle``). The function ``BuildPreciceToMfemMap()``
+constructs the mapping between preCICE vertex IDs and MFEM element indices.
+
+
+Volume Coupling Coefficient
+============================
+
+``VolumeCouplingCoefficient`` (defined in ``flux2D.hpp`` / ``flux3D.hpp``)
+provides the conductivity :math:`\sigma` received from preCICE as an MFEM
+``Coefficient`` that can be used directly in bilinear form assembly.
+
+
+Coupling Loop Structure
+========================
+
+.. TODO: Document implicit vs explicit coupling, convergence checks.
+
+.. code-block:: text
+
+   Initialize preCICE
+   do:
+       Read sigma from preCICE
+       Assemble and solve Helmholtz system
+       Compute Joule heating and Lorentz force
+       Write Q_J, F_L to preCICE
+       Advance preCICE
+   while (coupling is ongoing)
+   Finalize preCICE
+
+
+dummy2D Test Partner
+====================
+
+.. TODO: Add usage instructions.
+
+``dummy2D`` mimics HEGEL for testing the preCICE coupling interface without
+the full flow solver. It sends a synthetic :math:`\sigma` profile and receives
+Joule heating and Lorentz force data back from ``flux2D``.

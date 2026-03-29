@@ -1,0 +1,814 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Index &mdash; FLUX 1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=f2a433a1"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="#" />
+    <link rel="search" title="Search" href="search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            FLUX
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">User Documentation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="getting_started.html">Getting Started</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="getting_started.html#prerequisites">Prerequisites</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="getting_started.html#required">Required</a></li>
+<li class="toctree-l3"><a class="reference internal" href="getting_started.html#optional">Optional</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="getting_started.html#building-flux">Building FLUX</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="getting_started.html#gcc-openmpi-verified">GCC + OpenMPI (verified)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="getting_started.html#intel-oneapi-future-target">Intel oneAPI (future target)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="getting_started.html#runtime-environment">Runtime Environment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting_started.html#verifying-the-build">Verifying the Build</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="user_guide.html">User Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="user_guide.html#running-flux2d">Running flux2D</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="user_guide.html#command-line-options">Command-Line Options</a></li>
+<li class="toctree-l3"><a class="reference internal" href="user_guide.html#example">Example</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="user_guide.html#running-flux3d">Running flux3D</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="user_guide.html#id1">Command-Line Options</a></li>
+<li class="toctree-l3"><a class="reference internal" href="user_guide.html#id2">Example</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="user_guide.html#standalone-vs-coupled-mode">Standalone vs. Coupled Mode</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guide.html#mesh-requirements">Mesh Requirements</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="user_guide.html#flux2d">flux2D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="user_guide.html#flux3d">flux3D</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="user_guide.html#output-files">Output Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guide.html#run-directory-workflow">Run Directory Workflow</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Theory &amp; Physics</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="overview.html">Overview</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="overview.html#what-is-flux">What is FLUX?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="overview.html#role-in-the-multi-physics-framework">Role in the Multi-Physics Framework</a></li>
+<li class="toctree-l2"><a class="reference internal" href="overview.html#target-applications">Target Applications</a></li>
+<li class="toctree-l2"><a class="reference internal" href="overview.html#key-features">Key Features</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="physics.html">Physics &amp; Theory</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="physics.html#governing-equation">Governing Equation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="physics.html#d-axisymmetric-formulation">2D Axisymmetric Formulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="physics.html#d-formulation">3D Formulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="physics.html#computed-output-quantities">Computed Output Quantities</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="physics.html#joule-heating">Joule Heating</a></li>
+<li class="toctree-l3"><a class="reference internal" href="physics.html#lorentz-force">Lorentz Force</a></li>
+<li class="toctree-l3"><a class="reference internal" href="physics.html#magnetic-field">Magnetic Field</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="physics.html#coil-models">Coil Models</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="physics.html#point-source-model-2d">Point-Source Model (2D)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="physics.html#helical-coil-model-3d">Helical Coil Model (3D)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="physics.html#power-scaling">Power Scaling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="physics.html#references">References</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Developer Documentation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="architecture.html">Code Architecture</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="architecture.html#source-layout">Source Layout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture.html#executables">Executables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture.html#mfem-classes-used">MFEM Classes Used</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="architecture.html#flux2d">flux2D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="architecture.html#flux3d">flux3D</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="architecture.html#bilinear-form-assembly">Bilinear Form Assembly</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="architecture.html#id1">flux2D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="architecture.html#id2">flux3D</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="architecture.html#linear-solver-strategy">Linear Solver Strategy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture.html#custom-coefficient-classes">Custom Coefficient Classes</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="coupling.html">preCICE Coupling Interface</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="coupling.html#overview">Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coupling.html#exchanged-quantities">Exchanged Quantities</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="coupling.html#flux-receives">FLUX receives</a></li>
+<li class="toctree-l3"><a class="reference internal" href="coupling.html#flux-sends">FLUX sends</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="coupling.html#preciceadapter-class">PreciceAdapter Class</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coupling.html#coupling-mesh">Coupling Mesh</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coupling.html#volume-coupling-coefficient">Volume Coupling Coefficient</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coupling.html#coupling-loop-structure">Coupling Loop Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coupling.html#dummy2d-test-partner">dummy2D Test Partner</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="development.html">Development Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="development.html#build-system">Build System</a></li>
+<li class="toctree-l2"><a class="reference internal" href="development.html#code-style">Code Style</a></li>
+<li class="toctree-l2"><a class="reference internal" href="development.html#git-workflow">Git Workflow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="development.html#testing">Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="development.html#roadmap">Roadmap</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API Documentation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="api_reference.html">API Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="api_reference.html#solver-main-functions">Solver Main Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api_reference.html#coefficient-classes">Coefficient Classes</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api_reference.html#flux2d-solver-hpp">flux2D_solver.hpp</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_reference.html#flux3d-solver-hpp">flux3D_solver.hpp</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="api_reference.html#coupling-classes">Coupling Classes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api_reference.html#utility-classes">Utility Classes</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="api_doxygen.html">C++ API (Doxygen-Generated)</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="api_doxygen.html#solver-headers">Solver Headers</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api_doxygen.html#flux2d">flux2D</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv414current_sourceRK6Vector"><code class="docutils literal notranslate"><span class="pre">current_source()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv410voltage_bcRK6Vector"><code class="docutils literal notranslate"><span class="pre">voltage_bc()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv410unit_coeffRK6Vector"><code class="docutils literal notranslate"><span class="pre">unit_coeff()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv49sigmaFuncRK6Vector"><code class="docutils literal notranslate"><span class="pre">sigmaFunc()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv415sigma_conductorRK6Vector"><code class="docutils literal notranslate"><span class="pre">sigma_conductor()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv419sigma_non_conductorRK6Vector"><code class="docutils literal notranslate"><span class="pre">sigma_non_conductor()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv45rFuncRK6Vector"><code class="docutils literal notranslate"><span class="pre">rFunc()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv48rinvFuncRK6Vector"><code class="docutils literal notranslate"><span class="pre">rinvFunc()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv412two_pi_rFuncRK6Vector"><code class="docutils literal notranslate"><span class="pre">two_pi_rFunc()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv421BuildPreciceToMfemMapP7ParMeshKdKdKd"><code class="docutils literal notranslate"><span class="pre">BuildPreciceToMfemMap()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv421BuildMfemToPreciceMapRKNSt6vectorIiEE"><code class="docutils literal notranslate"><span class="pre">BuildMfemToPreciceMap()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv427BuildPreciceVertexPositionsP7ParMeshRKNSt6vectorIiEE"><code class="docutils literal notranslate"><span class="pre">BuildPreciceVertexPositions()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv433SuccessiveRefinementInterpolationRK15ParGridFunctionR15ParGridFunctionRNSt6vectorI15ParGridFunctionEE"><code class="docutils literal notranslate"><span class="pre">SuccessiveRefinementInterpolation()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv410SOLVER_TOL"><code class="docutils literal notranslate"><span class="pre">SOLVER_TOL</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv413SOLVER_MAX_IT"><code class="docutils literal notranslate"><span class="pre">SOLVER_MAX_IT</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv418SOLVER_PRINT_LEVEL"><code class="docutils literal notranslate"><span class="pre">SOLVER_PRINT_LEVEL</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv425VolumeCouplingCoefficient"><code class="docutils literal notranslate"><span class="pre">VolumeCouplingCoefficient</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv423JouleHeatingCoefficient"><code class="docutils literal notranslate"><span class="pre">JouleHeatingCoefficient</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv428TotalJouleHeatingCoefficient"><code class="docutils literal notranslate"><span class="pre">TotalJouleHeatingCoefficient</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv415rEreCoefficient"><code class="docutils literal notranslate"><span class="pre">rEreCoefficient</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv415rEimCoefficient"><code class="docutils literal notranslate"><span class="pre">rEimCoefficient</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv414BreCoefficient"><code class="docutils literal notranslate"><span class="pre">BreCoefficient</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv414BimCoefficient"><code class="docutils literal notranslate"><span class="pre">BimCoefficient</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv428AxialLorentzForceCoefficient"><code class="docutils literal notranslate"><span class="pre">AxialLorentzForceCoefficient</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv429RadialLorentzForceCoefficient"><code class="docutils literal notranslate"><span class="pre">RadialLorentzForceCoefficient</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="api_doxygen.html#flux3d">flux3D</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv414current_sourceRK6VectorR6Vector"><code class="docutils literal notranslate"><span class="pre">current_source()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv424MeshDependentCoefficient"><code class="docutils literal notranslate"><span class="pre">MeshDependentCoefficient</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv424LorentzForceCoefficientX"><code class="docutils literal notranslate"><span class="pre">LorentzForceCoefficientX</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv424LorentzForceCoefficientY"><code class="docutils literal notranslate"><span class="pre">LorentzForceCoefficientY</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv424LorentzForceCoefficientZ"><code class="docutils literal notranslate"><span class="pre">LorentzForceCoefficientZ</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="api_doxygen.html#transient-solver">Transient Solver</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="api_doxygen.html#coupling">Coupling</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api_doxygen.html#_CPPv413DataOperation"><code class="docutils literal notranslate"><span class="pre">DataOperation</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4N13DataOperation4READE"><code class="docutils literal notranslate"><span class="pre">READ</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4N13DataOperation5WRITEE"><code class="docutils literal notranslate"><span class="pre">WRITE</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="api_doxygen.html#_CPPv411PreciceMesh"><code class="docutils literal notranslate"><span class="pre">PreciceMesh</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4N11PreciceMesh11PreciceMeshEv"><code class="docutils literal notranslate"><span class="pre">PreciceMesh()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4N11PreciceMesh11PreciceMeshEKi"><code class="docutils literal notranslate"><span class="pre">PreciceMesh()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4N11PreciceMesh18SetVertexPositionsERKNSt6vectorIdEEKiRN7precice15SolverInterfaceE"><code class="docutils literal notranslate"><span class="pre">SetVertexPositions()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4NK11PreciceMesh12GetVertexIdsEv"><code class="docutils literal notranslate"><span class="pre">GetVertexIds()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4NK11PreciceMesh16NumberOfVerticesEv"><code class="docutils literal notranslate"><span class="pre">NumberOfVertices()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4NK11PreciceMesh5GetIdEv"><code class="docutils literal notranslate"><span class="pre">GetId()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4N11PreciceMesh9mesh_id_mE"><code class="docutils literal notranslate"><span class="pre">mesh_id_m</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4N11PreciceMesh12vertex_ids_mE"><code class="docutils literal notranslate"><span class="pre">vertex_ids_m</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="api_doxygen.html#_CPPv411PreciceData"><code class="docutils literal notranslate"><span class="pre">PreciceData</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4N11PreciceData11PreciceDataEv"><code class="docutils literal notranslate"><span class="pre">PreciceData()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4N11PreciceData11PreciceDataEKiK13DataOperationRK11PreciceMesh"><code class="docutils literal notranslate"><span class="pre">PreciceData()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4NK11PreciceData5GetIdEv"><code class="docutils literal notranslate"><span class="pre">GetId()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4NK11PreciceData7GetMeshEv"><code class="docutils literal notranslate"><span class="pre">GetMesh()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4NK11PreciceData10ForReadingEv"><code class="docutils literal notranslate"><span class="pre">ForReading()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4NK11PreciceData10ForWritingEv"><code class="docutils literal notranslate"><span class="pre">ForWriting()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4N11PreciceData17associated_mesh_mE"><code class="docutils literal notranslate"><span class="pre">associated_mesh_m</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4N11PreciceData9data_id_mE"><code class="docutils literal notranslate"><span class="pre">data_id_m</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4N11PreciceData16data_operation_mE"><code class="docutils literal notranslate"><span class="pre">data_operation_m</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="api_doxygen.html#_CPPv414PreciceAdapter"><code class="docutils literal notranslate"><span class="pre">PreciceAdapter</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4N14PreciceAdapter14PreciceAdapterEv"><code class="docutils literal notranslate"><span class="pre">PreciceAdapter()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4N14PreciceAdapter14PreciceAdapterERKNSt6stringERKNSt6stringEKiKi"><code class="docutils literal notranslate"><span class="pre">PreciceAdapter()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4N14PreciceAdapter10InitializeEv"><code class="docutils literal notranslate"><span class="pre">Initialize()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4N14PreciceAdapter14InitializeDataEv"><code class="docutils literal notranslate"><span class="pre">InitializeData()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4N14PreciceAdapter7AddMeshERKNSt6stringE"><code class="docutils literal notranslate"><span class="pre">AddMesh()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4N14PreciceAdapter18SetVertexPositionsERKNSt6stringERKNSt6vectorIdEE"><code class="docutils literal notranslate"><span class="pre">SetVertexPositions()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4NK14PreciceAdapter17IsCouplingOngoingEv"><code class="docutils literal notranslate"><span class="pre">IsCouplingOngoing()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4NK14PreciceAdapter10DataExistsERKNSt6stringE"><code class="docutils literal notranslate"><span class="pre">DataExists()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4N14PreciceAdapter7AddDataERKNSt6stringERKNSt6stringEK13DataOperation"><code class="docutils literal notranslate"><span class="pre">AddData()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4N14PreciceAdapter20WriteBlockScalarDataERKNSt6stringEPKd"><code class="docutils literal notranslate"><span class="pre">WriteBlockScalarData()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4NK14PreciceAdapter19ReadBlockScalarDataERKNSt6stringEPd"><code class="docutils literal notranslate"><span class="pre">ReadBlockScalarData()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4N14PreciceAdapter20WriteBlockVectorDataERKNSt6stringEPKd"><code class="docutils literal notranslate"><span class="pre">WriteBlockVectorData()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4NK14PreciceAdapter19ReadBlockVectorDataERKNSt6stringEPd"><code class="docutils literal notranslate"><span class="pre">ReadBlockVectorData()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4N14PreciceAdapter7AdvanceEKd"><code class="docutils literal notranslate"><span class="pre">Advance()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4N14PreciceAdapter8FinalizeEv"><code class="docutils literal notranslate"><span class="pre">Finalize()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4N14PreciceAdapterD0Ev"><code class="docutils literal notranslate"><span class="pre">~PreciceAdapter()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4N14PreciceAdapter11interface_mE"><code class="docutils literal notranslate"><span class="pre">interface_m</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4N14PreciceAdapter6data_mE"><code class="docutils literal notranslate"><span class="pre">data_m</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4N14PreciceAdapter8meshes_mE"><code class="docutils literal notranslate"><span class="pre">meshes_m</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4N14PreciceAdapter11dimension_mE"><code class="docutils literal notranslate"><span class="pre">dimension_m</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="api_doxygen.html#utilities">Utilities</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api_doxygen.html#_CPPv417LambdaCoefficient"><code class="docutils literal notranslate"><span class="pre">LambdaCoefficient</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4N17LambdaCoefficient17LambdaCoefficientEv"><code class="docutils literal notranslate"><span class="pre">LambdaCoefficient()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4N17LambdaCoefficient17LambdaCoefficientENSt8functionIFdRN4mfem21ElementTransformationERKN4mfem16IntegrationPointEEEE"><code class="docutils literal notranslate"><span class="pre">LambdaCoefficient()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4N17LambdaCoefficient9SetLambdaENSt8functionIFdRN4mfem21ElementTransformationERKN4mfem16IntegrationPointEEEE"><code class="docutils literal notranslate"><span class="pre">SetLambda()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4N17LambdaCoefficient4EvalERN4mfem21ElementTransformationERKN4mfem16IntegrationPointE"><code class="docutils literal notranslate"><span class="pre">Eval()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4N17LambdaCoefficient8action_mE"><code class="docutils literal notranslate"><span class="pre">action_m</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="api_doxygen.html#_CPPv423LambdaVectorCoefficient"><code class="docutils literal notranslate"><span class="pre">LambdaVectorCoefficient</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4N23LambdaVectorCoefficient23LambdaVectorCoefficientEv"><code class="docutils literal notranslate"><span class="pre">LambdaVectorCoefficient()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4N23LambdaVectorCoefficient23LambdaVectorCoefficientEKiNSt8functionIFvRN4mfem6VectorERN4mfem21ElementTransformationERKN4mfem16IntegrationPointEEEE"><code class="docutils literal notranslate"><span class="pre">LambdaVectorCoefficient()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4N23LambdaVectorCoefficient9SetLambdaEKiNSt8functionIFvRN4mfem6VectorERN4mfem21ElementTransformationERKN4mfem16IntegrationPointEEEE"><code class="docutils literal notranslate"><span class="pre">SetLambda()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4N23LambdaVectorCoefficient4EvalERN4mfem6VectorERN4mfem21ElementTransformationERKN4mfem16IntegrationPointE"><code class="docutils literal notranslate"><span class="pre">Eval()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4N23LambdaVectorCoefficient8action_mE"><code class="docutils literal notranslate"><span class="pre">action_m</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="api_doxygen.html#_CPPv423LambdaMatrixCoefficient"><code class="docutils literal notranslate"><span class="pre">LambdaMatrixCoefficient</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4N23LambdaMatrixCoefficient23LambdaMatrixCoefficientEv"><code class="docutils literal notranslate"><span class="pre">LambdaMatrixCoefficient()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4N23LambdaMatrixCoefficient23LambdaMatrixCoefficientEKiNSt8functionIFvRN4mfem11DenseMatrixERN4mfem21ElementTransformationERKN4mfem16IntegrationPointEEEE"><code class="docutils literal notranslate"><span class="pre">LambdaMatrixCoefficient()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4N23LambdaMatrixCoefficient9SetLambdaEKiNSt8functionIFvRN4mfem11DenseMatrixERN4mfem21ElementTransformationERKN4mfem16IntegrationPointEEEE"><code class="docutils literal notranslate"><span class="pre">SetLambda()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4N23LambdaMatrixCoefficient4EvalERN4mfem11DenseMatrixERN4mfem21ElementTransformationERKN4mfem16IntegrationPointE"><code class="docutils literal notranslate"><span class="pre">Eval()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4N23LambdaMatrixCoefficient8action_mE"><code class="docutils literal notranslate"><span class="pre">action_m</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="api_doxygen.html#_CPPv429MatrixGridFunctionCoefficient"><code class="docutils literal notranslate"><span class="pre">MatrixGridFunctionCoefficient</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4N29MatrixGridFunctionCoefficient29MatrixGridFunctionCoefficientEv"><code class="docutils literal notranslate"><span class="pre">MatrixGridFunctionCoefficient()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4N29MatrixGridFunctionCoefficient29MatrixGridFunctionCoefficientEKiPKN4mfem15ParGridFunctionE"><code class="docutils literal notranslate"><span class="pre">MatrixGridFunctionCoefficient()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4N29MatrixGridFunctionCoefficient4EvalERN4mfem11DenseMatrixERN4mfem21ElementTransformationERKN4mfem16IntegrationPointE"><code class="docutils literal notranslate"><span class="pre">Eval()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4N29MatrixGridFunctionCoefficient15grid_function_mE"><code class="docutils literal notranslate"><span class="pre">grid_function_m</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4N29MatrixGridFunctionCoefficient12tmp_vector_mE"><code class="docutils literal notranslate"><span class="pre">tmp_vector_m</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">FLUX</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Index</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+
+<h1 id="index">Index</h1>
+
+<div class="genindex-jumpbox">
+ <a href="#A"><strong>A</strong></a>
+ | <a href="#B"><strong>B</strong></a>
+ | <a href="#C"><strong>C</strong></a>
+ | <a href="#D"><strong>D</strong></a>
+ | <a href="#J"><strong>J</strong></a>
+ | <a href="#L"><strong>L</strong></a>
+ | <a href="#M"><strong>M</strong></a>
+ | <a href="#P"><strong>P</strong></a>
+ | <a href="#R"><strong>R</strong></a>
+ | <a href="#S"><strong>S</strong></a>
+ | <a href="#T"><strong>T</strong></a>
+ | <a href="#U"><strong>U</strong></a>
+ | <a href="#V"><strong>V</strong></a>
+ 
+</div>
+<h2 id="A">A</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api_doxygen.html#_CPPv428AxialLorentzForceCoefficient">AxialLorentzForceCoefficient (C++ class)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N28AxialLorentzForceCoefficient28AxialLorentzForceCoefficientER23GridFunctionCoefficientR22ParComplexGridFunctionR15ParGridFunctionR15ParGridFunction">AxialLorentzForceCoefficient::AxialLorentzForceCoefficient (C++ function)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N28AxialLorentzForceCoefficient4B_imE">AxialLorentzForceCoefficient::B_im (C++ member)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N28AxialLorentzForceCoefficient4B_reE">AxialLorentzForceCoefficient::B_re (C++ member)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api_doxygen.html#_CPPv4N28AxialLorentzForceCoefficient1EE">AxialLorentzForceCoefficient::E (C++ member)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N28AxialLorentzForceCoefficient4EvalER21ElementTransformationRK16IntegrationPoint">AxialLorentzForceCoefficient::Eval (C++ function)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N28AxialLorentzForceCoefficient13sigma_gf_coefE">AxialLorentzForceCoefficient::sigma_gf_coef (C++ member)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N28AxialLorentzForceCoefficientD0Ev">AxialLorentzForceCoefficient::~AxialLorentzForceCoefficient (C++ function)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="B">B</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api_doxygen.html#_CPPv414BimCoefficient">BimCoefficient (C++ class)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N14BimCoefficient14BimCoefficientEiR19FunctionCoefficientR15ParGridFunctionR15ParGridFunction">BimCoefficient::BimCoefficient (C++ function)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N14BimCoefficient4EvalER6VectorR21ElementTransformationRK16IntegrationPoint">BimCoefficient::Eval (C++ function)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N14BimCoefficient12grad_E_re_gfE">BimCoefficient::grad_E_re_gf (C++ member)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N14BimCoefficient12grad_rEre_gfE">BimCoefficient::grad_rEre_gf (C++ member)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N14BimCoefficient10r_inv_coefE">BimCoefficient::r_inv_coef (C++ member)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N14BimCoefficientD0Ev">BimCoefficient::~BimCoefficient (C++ function)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv414BreCoefficient">BreCoefficient (C++ class)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api_doxygen.html#_CPPv4N14BreCoefficient14BreCoefficientEiR19FunctionCoefficientR15ParGridFunctionR15ParGridFunction">BreCoefficient::BreCoefficient (C++ function)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N14BreCoefficient4EvalER6VectorR21ElementTransformationRK16IntegrationPoint">BreCoefficient::Eval (C++ function)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N14BreCoefficient12grad_E_im_gfE">BreCoefficient::grad_E_im_gf (C++ member)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N14BreCoefficient12grad_rEim_gfE">BreCoefficient::grad_rEim_gf (C++ member)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N14BreCoefficient10r_inv_coefE">BreCoefficient::r_inv_coef (C++ member)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N14BreCoefficientD0Ev">BreCoefficient::~BreCoefficient (C++ function)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv421BuildMfemToPreciceMapRKNSt6vectorIiEE">BuildMfemToPreciceMap (C++ function)</a>, <a href="api_doxygen.html#_CPPv421BuildMfemToPreciceMapRKNSt6vectorIiEE">[1]</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv421BuildPreciceToMfemMapP7ParMeshKdKdKd">BuildPreciceToMfemMap (C++ function)</a>, <a href="api_doxygen.html#_CPPv421BuildPreciceToMfemMapP7ParMeshKdKdKd">[1]</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv427BuildPreciceVertexPositionsP7ParMeshRKNSt6vectorIiEE">BuildPreciceVertexPositions (C++ function)</a>, <a href="api_doxygen.html#_CPPv427BuildPreciceVertexPositionsP7ParMeshRKNSt6vectorIiEE">[1]</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="C">C</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api_doxygen.html#_CPPv414current_sourceRK6Vector">current_source (C++ function)</a>, <a href="api_doxygen.html#_CPPv414current_sourceRK6VectorR6Vector">[1]</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="D">D</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api_doxygen.html#_CPPv413DataOperation">DataOperation (C++ enum)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api_doxygen.html#_CPPv4N13DataOperation4READE">DataOperation::READ (C++ enumerator)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N13DataOperation5WRITEE">DataOperation::WRITE (C++ enumerator)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="J">J</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api_doxygen.html#_CPPv423JouleHeatingCoefficient">JouleHeatingCoefficient (C++ class)</a>, <a href="api_doxygen.html#_CPPv423JouleHeatingCoefficient">[1]</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N23JouleHeatingCoefficient1EE">JouleHeatingCoefficient::E (C++ member)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N23JouleHeatingCoefficient4EvalER21ElementTransformationRK16IntegrationPoint">JouleHeatingCoefficient::Eval (C++ function)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api_doxygen.html#_CPPv4N23JouleHeatingCoefficient23JouleHeatingCoefficientER23GridFunctionCoefficientR22ParComplexGridFunction">JouleHeatingCoefficient::JouleHeatingCoefficient (C++ function)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N23JouleHeatingCoefficient13sigma_gf_coefE">JouleHeatingCoefficient::sigma_gf_coef (C++ member)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N23JouleHeatingCoefficientD0Ev">JouleHeatingCoefficient::~JouleHeatingCoefficient (C++ function)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="L">L</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api_doxygen.html#_CPPv417LambdaCoefficient">LambdaCoefficient (C++ class)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N17LambdaCoefficient8action_mE">LambdaCoefficient::action_m (C++ member)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N17LambdaCoefficient4EvalERN4mfem21ElementTransformationERKN4mfem16IntegrationPointE">LambdaCoefficient::Eval (C++ function)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N17LambdaCoefficient17LambdaCoefficientENSt8functionIFdRN4mfem21ElementTransformationERKN4mfem16IntegrationPointEEEE">LambdaCoefficient::LambdaCoefficient (C++ function)</a>, <a href="api_doxygen.html#_CPPv4N17LambdaCoefficient17LambdaCoefficientEv">[1]</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N17LambdaCoefficient9SetLambdaENSt8functionIFdRN4mfem21ElementTransformationERKN4mfem16IntegrationPointEEEE">LambdaCoefficient::SetLambda (C++ function)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv423LambdaMatrixCoefficient">LambdaMatrixCoefficient (C++ class)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N23LambdaMatrixCoefficient8action_mE">LambdaMatrixCoefficient::action_m (C++ member)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N23LambdaMatrixCoefficient4EvalERN4mfem11DenseMatrixERN4mfem21ElementTransformationERKN4mfem16IntegrationPointE">LambdaMatrixCoefficient::Eval (C++ function)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N23LambdaMatrixCoefficient23LambdaMatrixCoefficientEKiNSt8functionIFvRN4mfem11DenseMatrixERN4mfem21ElementTransformationERKN4mfem16IntegrationPointEEEE">LambdaMatrixCoefficient::LambdaMatrixCoefficient (C++ function)</a>, <a href="api_doxygen.html#_CPPv4N23LambdaMatrixCoefficient23LambdaMatrixCoefficientEv">[1]</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N23LambdaMatrixCoefficient9SetLambdaEKiNSt8functionIFvRN4mfem11DenseMatrixERN4mfem21ElementTransformationERKN4mfem16IntegrationPointEEEE">LambdaMatrixCoefficient::SetLambda (C++ function)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv423LambdaVectorCoefficient">LambdaVectorCoefficient (C++ class)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N23LambdaVectorCoefficient8action_mE">LambdaVectorCoefficient::action_m (C++ member)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N23LambdaVectorCoefficient4EvalERN4mfem6VectorERN4mfem21ElementTransformationERKN4mfem16IntegrationPointE">LambdaVectorCoefficient::Eval (C++ function)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N23LambdaVectorCoefficient23LambdaVectorCoefficientEKiNSt8functionIFvRN4mfem6VectorERN4mfem21ElementTransformationERKN4mfem16IntegrationPointEEEE">LambdaVectorCoefficient::LambdaVectorCoefficient (C++ function)</a>, <a href="api_doxygen.html#_CPPv4N23LambdaVectorCoefficient23LambdaVectorCoefficientEv">[1]</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N23LambdaVectorCoefficient9SetLambdaEKiNSt8functionIFvRN4mfem6VectorERN4mfem21ElementTransformationERKN4mfem16IntegrationPointEEEE">LambdaVectorCoefficient::SetLambda (C++ function)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv424LorentzForceCoefficientX">LorentzForceCoefficientX (C++ class)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N24LorentzForceCoefficientX4B_imE">LorentzForceCoefficientX::B_im (C++ member)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N24LorentzForceCoefficientX4B_reE">LorentzForceCoefficientX::B_re (C++ member)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N24LorentzForceCoefficientX1EE">LorentzForceCoefficientX::E (C++ member)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api_doxygen.html#_CPPv4N24LorentzForceCoefficientX4EvalER21ElementTransformationRK16IntegrationPoint">LorentzForceCoefficientX::Eval (C++ function)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N24LorentzForceCoefficientX24LorentzForceCoefficientXER23GridFunctionCoefficientR22ParComplexGridFunctionR15ParGridFunctionR15ParGridFunction">LorentzForceCoefficientX::LorentzForceCoefficientX (C++ function)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N24LorentzForceCoefficientX13sigma_gf_coefE">LorentzForceCoefficientX::sigma_gf_coef (C++ member)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N24LorentzForceCoefficientXD0Ev">LorentzForceCoefficientX::~LorentzForceCoefficientX (C++ function)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv424LorentzForceCoefficientY">LorentzForceCoefficientY (C++ class)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N24LorentzForceCoefficientY4B_imE">LorentzForceCoefficientY::B_im (C++ member)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N24LorentzForceCoefficientY4B_reE">LorentzForceCoefficientY::B_re (C++ member)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N24LorentzForceCoefficientY1EE">LorentzForceCoefficientY::E (C++ member)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N24LorentzForceCoefficientY4EvalER21ElementTransformationRK16IntegrationPoint">LorentzForceCoefficientY::Eval (C++ function)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N24LorentzForceCoefficientY24LorentzForceCoefficientYER23GridFunctionCoefficientR22ParComplexGridFunctionR15ParGridFunctionR15ParGridFunction">LorentzForceCoefficientY::LorentzForceCoefficientY (C++ function)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N24LorentzForceCoefficientY13sigma_gf_coefE">LorentzForceCoefficientY::sigma_gf_coef (C++ member)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N24LorentzForceCoefficientYD0Ev">LorentzForceCoefficientY::~LorentzForceCoefficientY (C++ function)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv424LorentzForceCoefficientZ">LorentzForceCoefficientZ (C++ class)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N24LorentzForceCoefficientZ4B_imE">LorentzForceCoefficientZ::B_im (C++ member)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N24LorentzForceCoefficientZ4B_reE">LorentzForceCoefficientZ::B_re (C++ member)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N24LorentzForceCoefficientZ1EE">LorentzForceCoefficientZ::E (C++ member)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N24LorentzForceCoefficientZ4EvalER21ElementTransformationRK16IntegrationPoint">LorentzForceCoefficientZ::Eval (C++ function)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N24LorentzForceCoefficientZ24LorentzForceCoefficientZER23GridFunctionCoefficientR22ParComplexGridFunctionR15ParGridFunctionR15ParGridFunction">LorentzForceCoefficientZ::LorentzForceCoefficientZ (C++ function)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N24LorentzForceCoefficientZ13sigma_gf_coefE">LorentzForceCoefficientZ::sigma_gf_coef (C++ member)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N24LorentzForceCoefficientZD0Ev">LorentzForceCoefficientZ::~LorentzForceCoefficientZ (C++ function)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="M">M</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api_doxygen.html#_CPPv429MatrixGridFunctionCoefficient">MatrixGridFunctionCoefficient (C++ class)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N29MatrixGridFunctionCoefficient4EvalERN4mfem11DenseMatrixERN4mfem21ElementTransformationERKN4mfem16IntegrationPointE">MatrixGridFunctionCoefficient::Eval (C++ function)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N29MatrixGridFunctionCoefficient15grid_function_mE">MatrixGridFunctionCoefficient::grid_function_m (C++ member)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N29MatrixGridFunctionCoefficient29MatrixGridFunctionCoefficientEKiPKN4mfem15ParGridFunctionE">MatrixGridFunctionCoefficient::MatrixGridFunctionCoefficient (C++ function)</a>, <a href="api_doxygen.html#_CPPv4N29MatrixGridFunctionCoefficient29MatrixGridFunctionCoefficientEv">[1]</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N29MatrixGridFunctionCoefficient12tmp_vector_mE">MatrixGridFunctionCoefficient::tmp_vector_m (C++ member)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv424MeshDependentCoefficient">MeshDependentCoefficient (C++ class)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api_doxygen.html#_CPPv4N24MeshDependentCoefficient4EvalER21ElementTransformationRK16IntegrationPoint">MeshDependentCoefficient::Eval (C++ function)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N24MeshDependentCoefficient11materialMapE">MeshDependentCoefficient::materialMap (C++ member)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N24MeshDependentCoefficient24MeshDependentCoefficientER24MeshDependentCoefficient">MeshDependentCoefficient::MeshDependentCoefficient (C++ function)</a>, <a href="api_doxygen.html#_CPPv4N24MeshDependentCoefficient24MeshDependentCoefficientERNSt3mapIiNSt8functionIFdRK6VectorEEEEEd">[1]</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N24MeshDependentCoefficient11scaleFactorE">MeshDependentCoefficient::scaleFactor (C++ member)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N24MeshDependentCoefficient14SetScaleFactorERKd">MeshDependentCoefficient::SetScaleFactor (C++ function)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N24MeshDependentCoefficientD0Ev">MeshDependentCoefficient::~MeshDependentCoefficient (C++ function)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="P">P</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api_doxygen.html#_CPPv414PreciceAdapter">PreciceAdapter (C++ class)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N14PreciceAdapter7AddDataERKNSt6stringERKNSt6stringEK13DataOperation">PreciceAdapter::AddData (C++ function)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N14PreciceAdapter7AddMeshERKNSt6stringE">PreciceAdapter::AddMesh (C++ function)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N14PreciceAdapter7AdvanceEKd">PreciceAdapter::Advance (C++ function)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N14PreciceAdapter6data_mE">PreciceAdapter::data_m (C++ member)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4NK14PreciceAdapter10DataExistsERKNSt6stringE">PreciceAdapter::DataExists (C++ function)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N14PreciceAdapter11dimension_mE">PreciceAdapter::dimension_m (C++ member)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N14PreciceAdapter8FinalizeEv">PreciceAdapter::Finalize (C++ function)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N14PreciceAdapter10InitializeEv">PreciceAdapter::Initialize (C++ function)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N14PreciceAdapter14InitializeDataEv">PreciceAdapter::InitializeData (C++ function)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N14PreciceAdapter11interface_mE">PreciceAdapter::interface_m (C++ member)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4NK14PreciceAdapter17IsCouplingOngoingEv">PreciceAdapter::IsCouplingOngoing (C++ function)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N14PreciceAdapter8meshes_mE">PreciceAdapter::meshes_m (C++ member)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N14PreciceAdapter14PreciceAdapterERKNSt6stringERKNSt6stringEKiKi">PreciceAdapter::PreciceAdapter (C++ function)</a>, <a href="api_doxygen.html#_CPPv4N14PreciceAdapter14PreciceAdapterEv">[1]</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4NK14PreciceAdapter19ReadBlockScalarDataERKNSt6stringEPd">PreciceAdapter::ReadBlockScalarData (C++ function)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4NK14PreciceAdapter19ReadBlockVectorDataERKNSt6stringEPd">PreciceAdapter::ReadBlockVectorData (C++ function)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N14PreciceAdapter18SetVertexPositionsERKNSt6stringERKNSt6vectorIdEE">PreciceAdapter::SetVertexPositions (C++ function)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N14PreciceAdapter20WriteBlockScalarDataERKNSt6stringEPKd">PreciceAdapter::WriteBlockScalarData (C++ function)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api_doxygen.html#_CPPv4N14PreciceAdapter20WriteBlockVectorDataERKNSt6stringEPKd">PreciceAdapter::WriteBlockVectorData (C++ function)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N14PreciceAdapterD0Ev">PreciceAdapter::~PreciceAdapter (C++ function)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv411PreciceData">PreciceData (C++ class)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N11PreciceData17associated_mesh_mE">PreciceData::associated_mesh_m (C++ member)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N11PreciceData9data_id_mE">PreciceData::data_id_m (C++ member)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N11PreciceData16data_operation_mE">PreciceData::data_operation_m (C++ member)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4NK11PreciceData10ForReadingEv">PreciceData::ForReading (C++ function)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4NK11PreciceData10ForWritingEv">PreciceData::ForWriting (C++ function)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4NK11PreciceData5GetIdEv">PreciceData::GetId (C++ function)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4NK11PreciceData7GetMeshEv">PreciceData::GetMesh (C++ function)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N11PreciceData11PreciceDataEKiK13DataOperationRK11PreciceMesh">PreciceData::PreciceData (C++ function)</a>, <a href="api_doxygen.html#_CPPv4N11PreciceData11PreciceDataEv">[1]</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv411PreciceMesh">PreciceMesh (C++ class)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4NK11PreciceMesh5GetIdEv">PreciceMesh::GetId (C++ function)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4NK11PreciceMesh12GetVertexIdsEv">PreciceMesh::GetVertexIds (C++ function)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N11PreciceMesh9mesh_id_mE">PreciceMesh::mesh_id_m (C++ member)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4NK11PreciceMesh16NumberOfVerticesEv">PreciceMesh::NumberOfVertices (C++ function)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N11PreciceMesh11PreciceMeshEKi">PreciceMesh::PreciceMesh (C++ function)</a>, <a href="api_doxygen.html#_CPPv4N11PreciceMesh11PreciceMeshEv">[1]</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N11PreciceMesh18SetVertexPositionsERKNSt6vectorIdEEKiRN7precice15SolverInterfaceE">PreciceMesh::SetVertexPositions (C++ function)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N11PreciceMesh12vertex_ids_mE">PreciceMesh::vertex_ids_m (C++ member)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="R">R</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api_doxygen.html#_CPPv429RadialLorentzForceCoefficient">RadialLorentzForceCoefficient (C++ class)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N29RadialLorentzForceCoefficient4B_imE">RadialLorentzForceCoefficient::B_im (C++ member)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N29RadialLorentzForceCoefficient4B_reE">RadialLorentzForceCoefficient::B_re (C++ member)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N29RadialLorentzForceCoefficient1EE">RadialLorentzForceCoefficient::E (C++ member)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N29RadialLorentzForceCoefficient4EvalER21ElementTransformationRK16IntegrationPoint">RadialLorentzForceCoefficient::Eval (C++ function)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N29RadialLorentzForceCoefficient29RadialLorentzForceCoefficientER23GridFunctionCoefficientR22ParComplexGridFunctionR15ParGridFunctionR15ParGridFunction">RadialLorentzForceCoefficient::RadialLorentzForceCoefficient (C++ function)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N29RadialLorentzForceCoefficient13sigma_gf_coefE">RadialLorentzForceCoefficient::sigma_gf_coef (C++ member)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N29RadialLorentzForceCoefficientD0Ev">RadialLorentzForceCoefficient::~RadialLorentzForceCoefficient (C++ function)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv415rEimCoefficient">rEimCoefficient (C++ class)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N15rEimCoefficient1EE">rEimCoefficient::E (C++ member)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N15rEimCoefficient4EvalER21ElementTransformationRK16IntegrationPoint">rEimCoefficient::Eval (C++ function)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api_doxygen.html#_CPPv4N15rEimCoefficient6r_coefE">rEimCoefficient::r_coef (C++ member)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N15rEimCoefficient15rEimCoefficientER19FunctionCoefficientR22ParComplexGridFunction">rEimCoefficient::rEimCoefficient (C++ function)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N15rEimCoefficientD0Ev">rEimCoefficient::~rEimCoefficient (C++ function)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv415rEreCoefficient">rEreCoefficient (C++ class)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N15rEreCoefficient1EE">rEreCoefficient::E (C++ member)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N15rEreCoefficient4EvalER21ElementTransformationRK16IntegrationPoint">rEreCoefficient::Eval (C++ function)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N15rEreCoefficient6r_coefE">rEreCoefficient::r_coef (C++ member)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N15rEreCoefficient15rEreCoefficientER19FunctionCoefficientR22ParComplexGridFunction">rEreCoefficient::rEreCoefficient (C++ function)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N15rEreCoefficientD0Ev">rEreCoefficient::~rEreCoefficient (C++ function)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv45rFuncRK6Vector">rFunc (C++ function)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv48rinvFuncRK6Vector">rinvFunc (C++ function)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="S">S</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api_doxygen.html#_CPPv415sigma_conductorRK6Vector">sigma_conductor (C++ function)</a>, <a href="api_doxygen.html#_CPPv415sigma_conductorRK6Vector">[1]</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv419sigma_non_conductorRK6Vector">sigma_non_conductor (C++ function)</a>, <a href="api_doxygen.html#_CPPv419sigma_non_conductorRK6Vector">[1]</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv49sigmaFuncRK6Vector">sigmaFunc (C++ function)</a>, <a href="api_doxygen.html#_CPPv49sigmaFuncRK6Vector">[1]</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api_doxygen.html#_CPPv413SOLVER_MAX_IT">SOLVER_MAX_IT (C++ member)</a>, <a href="api_doxygen.html#_CPPv413SOLVER_MAX_IT">[1]</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv418SOLVER_PRINT_LEVEL">SOLVER_PRINT_LEVEL (C++ member)</a>, <a href="api_doxygen.html#_CPPv418SOLVER_PRINT_LEVEL">[1]</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv410SOLVER_TOL">SOLVER_TOL (C++ member)</a>, <a href="api_doxygen.html#_CPPv410SOLVER_TOL">[1]</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv433SuccessiveRefinementInterpolationRK15ParGridFunctionR15ParGridFunctionRNSt6vectorI15ParGridFunctionEE">SuccessiveRefinementInterpolation (C++ function)</a>, <a href="api_doxygen.html#_CPPv433SuccessiveRefinementInterpolationRK15ParGridFunctionR15ParGridFunctionRNSt6vectorI15ParGridFunctionEE">[1]</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="T">T</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api_doxygen.html#_CPPv428TotalJouleHeatingCoefficient">TotalJouleHeatingCoefficient (C++ class)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N28TotalJouleHeatingCoefficient1EE">TotalJouleHeatingCoefficient::E (C++ member)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N28TotalJouleHeatingCoefficient4EvalER21ElementTransformationRK16IntegrationPoint">TotalJouleHeatingCoefficient::Eval (C++ function)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N28TotalJouleHeatingCoefficient13sigma_gf_coefE">TotalJouleHeatingCoefficient::sigma_gf_coef (C++ member)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api_doxygen.html#_CPPv4N28TotalJouleHeatingCoefficient28TotalJouleHeatingCoefficientER19FunctionCoefficientR23GridFunctionCoefficientR22ParComplexGridFunction">TotalJouleHeatingCoefficient::TotalJouleHeatingCoefficient (C++ function)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N28TotalJouleHeatingCoefficient13two_pi_r_coefE">TotalJouleHeatingCoefficient::two_pi_r_coef (C++ member)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N28TotalJouleHeatingCoefficientD0Ev">TotalJouleHeatingCoefficient::~TotalJouleHeatingCoefficient (C++ function)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv412two_pi_rFuncRK6Vector">two_pi_rFunc (C++ function)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="U">U</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api_doxygen.html#_CPPv410unit_coeffRK6Vector">unit_coeff (C++ function)</a>, <a href="api_doxygen.html#_CPPv410unit_coeffRK6Vector">[1]</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="V">V</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api_doxygen.html#_CPPv410voltage_bcRK6Vector">voltage_bc (C++ function)</a>, <a href="api_doxygen.html#_CPPv410voltage_bcRK6Vector">[1]</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv425VolumeCouplingCoefficient">VolumeCouplingCoefficient (C++ class)</a>, <a href="api_doxygen.html#_CPPv425VolumeCouplingCoefficient">[1]</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N25VolumeCouplingCoefficient4dataE">VolumeCouplingCoefficient::data (C++ member)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N25VolumeCouplingCoefficient4EvalER21ElementTransformationRK16IntegrationPoint">VolumeCouplingCoefficient::Eval (C++ function)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N25VolumeCouplingCoefficient19mfem_to_precice_mapE">VolumeCouplingCoefficient::mfem_to_precice_map (C++ member)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api_doxygen.html#_CPPv4N25VolumeCouplingCoefficient15precice_adapterE">VolumeCouplingCoefficient::precice_adapter (C++ member)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N25VolumeCouplingCoefficient12precice_nameE">VolumeCouplingCoefficient::precice_name (C++ member)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N25VolumeCouplingCoefficient9sigmaFuncE">VolumeCouplingCoefficient::sigmaFunc (C++ member)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N25VolumeCouplingCoefficient10UpdateDataEv">VolumeCouplingCoefficient::UpdateData (C++ function)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N25VolumeCouplingCoefficient25VolumeCouplingCoefficientERK14PreciceAdapterRKNSt6stringEPKNSt13unordered_mapIiiEENSt8functionIFdRK6VectorEEE">VolumeCouplingCoefficient::VolumeCouplingCoefficient (C++ function)</a>
+</li>
+      <li><a href="api_doxygen.html#_CPPv4N25VolumeCouplingCoefficientD0Ev">VolumeCouplingCoefficient::~VolumeCouplingCoefficient (C++ function)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, CHESS Group, University of California Irvine.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

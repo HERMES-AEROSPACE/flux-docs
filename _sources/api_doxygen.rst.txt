@@ -1,0 +1,46 @@
+==============================
+C++ API (Doxygen-Generated)
+==============================
+
+This section contains auto-generated API documentation extracted from the
+C++ source code via Doxygen and rendered by Breathe.
+
+.. note::
+
+   To regenerate, run ``make html`` from the ``doc/sphinx/`` directory.
+   This will run Doxygen first, then build the Sphinx HTML.
+
+
+Solver Headers
+==============
+
+flux2D
+------
+
+.. doxygenfile:: flux2D.hpp
+
+.. doxygenfile:: flux2D_solver.hpp
+
+flux3D
+------
+
+.. doxygenfile:: flux3D.hpp
+
+.. doxygenfile:: flux3D_solver.hpp
+
+Transient Solver
+----------------
+
+.. doxygenfile:: flux3Dtransient_solver.hpp
+
+
+Coupling
+========
+
+.. doxygenfile:: precice_adapter.hpp
+
+
+Utilities
+=========
+
+.. doxygenfile:: mfem_coefficients.hpp

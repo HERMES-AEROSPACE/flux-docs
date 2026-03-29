@@ -1,0 +1,56 @@
+========
+Overview
+========
+
+.. TODO: Populate from thesis and papers.
+
+What is FLUX?
+=============
+
+FLUX is a mixed finite element electromagnetic solver for inductively coupled
+plasma (ICP) simulations. It computes the electromagnetic field induced by RF
+coils in an ICP torch and provides volumetric source terms (Joule heating and
+Lorentz force) to the flow solver.
+
+.. placeholder::
+
+Role in the Multi-Physics Framework
+====================================
+
+FLUX is one of three solvers coupled for ICP simulations within the
+HERMES-AEROSPACE framework:
+
+1. **HEGEL** — Fluid solver: NLTE plasma hydrodynamics
+2. **FLUX** — EM solver (this code): frequency-domain Helmholtz equation
+3. **MURP** — Radiation solver: radiative transfer via multi-band opacity binning
+
+The solvers are coupled through **preCICE** (partitioned multi-physics coupling
+library):
+
+- HEGEL |rarr| FLUX: electrical conductivity field (:math:`\sigma`)
+- FLUX |rarr| HEGEL: Joule heating source term (:math:`Q_J`), Lorentz force (:math:`\mathbf{F}_L`)
+- HEGEL |harr| MURP: fluid variables, radiative source terms
+
+.. |rarr| unicode:: U+2192
+.. |harr| unicode:: U+2194
+
+
+Target Applications
+===================
+
+.. TODO: Add application descriptions from thesis/papers.
+
+- Inductively coupled plasma torches (e.g., Plasmatron X)
+- Atmospheric entry testing facilities
+- Plasma processing systems
+
+
+Key Features
+============
+
+- 2D axisymmetric and full 3D formulations
+- Complex-valued sesquilinear form assembly via MFEM
+- Automatic power scaling to match user-specified target power
+- Point-source and volumetric (helical) coil models
+- preCICE-based partitioned coupling to flow and radiation solvers
+- Parallel execution via MPI

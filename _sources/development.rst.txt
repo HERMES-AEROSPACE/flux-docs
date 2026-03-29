@@ -1,0 +1,61 @@
+=================
+Development Guide
+=================
+
+.. TODO: Expand with contribution guidelines and roadmap.
+
+
+Build System
+============
+
+FLUX uses CMake (>= 3.9) with custom find modules in ``cmake/Modules/``:
+
+- ``FindMfem.cmake`` — MFEM library
+- ``FindHypre.cmake`` — HYPRE algebraic multigrid
+- ``FindMetis.cmake`` — METIS mesh partitioning
+- ``FindLapack.cmake`` — LAPACK/BLAS
+- ``FindPrecice.cmake`` — preCICE coupling library
+
+Library paths are set via ``-D<Lib>_DIR=...`` on the cmake command line.
+
+
+Code Style
+==========
+
+- C++17 standard (set in CMakeLists.txt)
+- Follow MFEM conventions for finite element code
+- ``.clang-format`` file at repo root defines formatting rules
+- Run ``clang-format`` before committing
+
+
+Git Workflow
+============
+
+- Main branch: ``master``
+- Feature branches for development
+- Consistent with HEGEL/PLATO workflow in HERMES-AEROSPACE org
+
+
+Testing
+=======
+
+.. TODO: Set up CTest infrastructure.
+
+Currently there is no automated test infrastructure. The example case in
+``examples/flux2D_example/`` serves as a manual verification test.
+
+**Planned**: CTest-based regression tests (consistent with PLATO).
+
+
+Roadmap
+=======
+
+.. TODO: Update with current priorities.
+
+1. Make preCICE optional (via ``-DFLUX_ENABLE_PRECICE=ON``)
+2. Support both Intel oneAPI and GCC toolchains
+3. Add ``flux3Dtransient`` build target
+4. Install headers and library for downstream consumption
+5. Generate ``FluxConfig.cmake`` for downstream CMake projects
+6. Add CTest regression tests
+7. Parameterize 3D coil geometry via CLI (currently hardcoded)

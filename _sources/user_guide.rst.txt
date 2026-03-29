@@ -1,0 +1,199 @@
+==========
+User Guide
+==========
+
+.. TODO: Expand each section with additional detail.
+
+
+Running flux2D
+==============
+
+``flux2D`` solves the 2D axisymmetric frequency-domain Helmholtz equation
+using :math:`H^1` finite elements.
+
+Command-Line Options
+--------------------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 15 15 70
+
+   * - Flag
+     - Default
+     - Description
+   * - ``-m``
+     - (required)
+     - Path to mesh file (MFEM native or Gmsh 2.2 format)
+   * - ``-o``
+     - 1
+     - Finite element order
+   * - ``-f``
+     - —
+     - RF coil frequency [Hz]
+   * - ``-power``
+     - —
+     - Target power deposition [W]
+   * - ``-nc``
+     - —
+     - Number of coils
+   * - ``-co_r``
+     - —
+     - Coil radius [m]
+   * - ``-co_loc``
+     - —
+     - Axial coil positions [m] (space-separated, quoted)
+   * - ``-cr``
+     - —
+     - Coupling region cutoff radius [m]
+   * - ``-cls``
+     - —
+     - Coupling region start (axial) [m]
+   * - ``-cle``
+     - —
+     - Coupling region end (axial) [m]
+   * - ``-pr``
+     - 1
+     - Print interval (solver iterations between output)
+   * - ``-p``
+     - ""
+     - preCICE configuration file (empty = standalone mode)
+
+Example
+-------
+
+.. code-block:: bash
+
+   mpirun -np 4 flux2D \
+     -m ./icp_farfield_2D_171x51.mesh \
+     -cr 0.08 -cls 0.0 -cle 0.486 \
+     -f 0.45e6 -pr 1 -power 50000.0 \
+     -nc 6 -co_r 0.1085 \
+     -co_loc '0.1 0.15 0.2 0.25 0.3 0.35'
+
+
+Running flux3D
+==============
+
+``flux3D`` solves the 3D frequency-domain Helmholtz equation using Nedelec
+(H(curl)) edge elements.
+
+Command-Line Options
+--------------------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 15 15 70
+
+   * - Flag
+     - Default
+     - Description
+   * - ``-m``
+     - (required)
+     - Path to 3D mesh file (tetrahedral elements)
+   * - ``-o``
+     - 1
+     - Finite element order
+   * - ``-f``
+     - —
+     - RF coil frequency [Hz]
+   * - ``-power``
+     - —
+     - Target power deposition [W]
+   * - ``-cr``
+     - —
+     - Coupling region cutoff radius [m]
+   * - ``-cls``
+     - —
+     - Coupling region start (axial) [m]
+   * - ``-cle``
+     - —
+     - Coupling region end (axial) [m]
+   * - ``-pr``
+     - 1
+     - Print interval
+   * - ``-p``
+     - ""
+     - preCICE configuration file (empty = standalone mode)
+
+.. note::
+
+   The 3D coil geometry (helical coil, Plasmatron X) is currently hardcoded
+   in the source. There are no CLI flags for coil position or geometry in
+   ``flux3D``.
+
+Example
+-------
+
+.. code-block:: bash
+
+   mpirun -np 4 flux3D \
+     -m ./cylinder_3D.msh \
+     -cr 0.05 -cls 0.0 -cle 0.35 \
+     -f 2.1e6 -power 100000.0 -pr 1
+
+
+Standalone vs. Coupled Mode
+============================
+
+Both ``flux2D`` and ``flux3D`` can run in two modes:
+
+**Standalone** (no preCICE):
+   Omit the ``-p`` flag. Electrical conductivity :math:`\sigma` is set by the
+   hardcoded ``sigmaFunc()`` profile (uniform value in the coupling region,
+   air elsewhere). The solver executes a single solve.
+
+**Coupled** (with preCICE):
+   Provide ``-p precice-config.xml``. The solver receives :math:`\sigma` from
+   the flow solver (HEGEL) and sends back Joule heating and Lorentz force at
+   each coupling iteration.
+
+
+Mesh Requirements
+=================
+
+flux2D
+------
+
+- 2D meshes in MFEM native (``.mesh``) or Gmsh 2.2 (``.msh``) format
+- Triangular or quadrilateral elements
+- Boundary attributes must be defined (all boundaries get homogeneous Dirichlet BC)
+
+flux3D
+------
+
+- 3D meshes with tetrahedral elements
+- Gmsh 2.2 (``.msh``) or MFEM native format
+- The mesh domain must enclose the helical coil geometry
+- Boundary attributes required for essential BC enforcement
+
+
+Output Files
+============
+
+Both solvers write ParaView-compatible output to ``ParaView/flux2D/`` or
+``ParaView/flux3D/`` in VTU format. Output fields include:
+
+- ``E_re``, ``E_im`` — Real and imaginary parts of the electric field
+- ``B_re``, ``B_im`` — Real and imaginary parts of the magnetic field
+- ``W`` — Joule heating (:math:`Q_J`)
+- ``Fx``, ``Fy`` (2D) or ``Fx``, ``Fy``, ``Fz`` (3D) — Lorentz force components
+- ``sigma`` — Electrical conductivity field
+
+
+Run Directory Workflow
+======================
+
+.. TODO: Expand with best practices.
+
+Keep the source repository clean — run simulations in a separate directory:
+
+.. code-block:: bash
+
+   mkdir -p ~/WORKSPACE/FLUX_RUNS/<case_name>
+   cd ~/WORKSPACE/FLUX_RUNS/<case_name>
+
+   # Symlink the binary (rebuilds pick up automatically)
+   ln -s /path/to/flux/build/flux2D ./flux2D
+
+   # Copy mesh and input files, then run
+   mpirun -np N ./flux2D -m ./mesh.msh [options...]

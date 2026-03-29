@@ -1,0 +1,93 @@
+===============
+Getting Started
+===============
+
+.. TODO: Expand with additional detail as needed.
+
+
+Prerequisites
+=============
+
+Required
+--------
+
+- **CMake** >= 3.9
+- **C++ compiler** with C++17 support (GCC >= 12 or Intel icpx >= 2025)
+- **MPI** (OpenMPI or Intel MPI)
+- **MFEM** >= 4.6 — Modular Finite Element Methods library
+- **HYPRE** >= 2.26 — Algebraic multigrid solvers (required by MFEM)
+- **METIS** >= 5.1 — Mesh partitioning (required by MFEM)
+- **LAPACK/BLAS** — Linear algebra (Intel MKL or Netlib)
+- **preCICE** >= 2.5 — Multi-physics coupling library
+
+Optional
+--------
+
+- **ADIOS2** — I/O framework (enabled via ``-DUSE_ADIOS2=ON``)
+
+
+Building FLUX
+=============
+
+GCC + OpenMPI (verified)
+------------------------
+
+.. code-block:: bash
+
+   # Load modules (on newton)
+   module load gcc/12.3.0 openmpi/4.1.4 cmake/3.27.6
+
+   cd /path/to/flux
+   mkdir build && cd build
+
+   cmake ../ -DCMAKE_BUILD_TYPE=Release \
+     -DMfem_DIR=/path/to/mfem \
+     -DHypre_DIR=/path/to/hypre \
+     -DMetis_DIR=/path/to/metis \
+     -DPrecice_DIR=/path/to/precice
+
+   make -j8
+
+This builds three executables: ``flux2D``, ``flux3D``, and ``dummy2D``.
+
+
+Intel oneAPI (future target)
+----------------------------
+
+.. TODO: Document Intel toolchain build once verified.
+
+.. code-block:: bash
+
+   # Placeholder — Intel oneAPI 2025.3 build commands
+
+
+Runtime Environment
+===================
+
+Before running, ensure shared libraries are on the library path:
+
+.. code-block:: bash
+
+   export LD_LIBRARY_PATH=/path/to/metis/lib:/path/to/precice/lib:$LD_LIBRARY_PATH
+
+
+Verifying the Build
+===================
+
+Run the included 2D example to verify the build:
+
+.. code-block:: bash
+
+   cd examples/flux2D_example
+   mpirun -np 1 ../../build/flux2D \
+     -m ./icp_farfield_2D_171x51.mesh \
+     -cr 0.08 -cls 0.0 -cle 0.486 \
+     -f 0.45e6 -pr 1 -power 50000.0 \
+     -nc 6 -co_r 0.1085 \
+     -co_loc '0.1 0.15 0.2 0.25 0.3 0.35'
+
+Expected output:
+
+- FGMRES converges in ~200 iterations
+- Final power matches target (50 kW)
+- ParaView output in ``ParaView/flux2D/``

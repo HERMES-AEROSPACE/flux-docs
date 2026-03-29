@@ -1,0 +1,159 @@
+=====================
+Code Architecture
+=====================
+
+.. TODO: Populate with detailed descriptions from thesis and code documentation.
+
+
+Source Layout
+=============
+
+All source code resides in the ``flux/`` directory (flat structure, ~5,050
+lines of C++ across 16 files):
+
+.. code-block:: text
+
+   flux/
+   ├── flux2D.hpp / flux2D.cpp               # 2D axisymmetric solver
+   ├── flux2D_solver.hpp / flux2D_solver.cpp  # 2D coefficient classes
+   ├── flux3D.hpp / flux3D.cpp               # 3D frequency-domain solver
+   ├── flux3D_solver.hpp / flux3D_solver.cpp  # 3D coefficient classes
+   ├── flux3Dtransient.cpp                    # 3D time-domain solver (not built)
+   ├── flux3Dtransient_solver.hpp / .cpp      # Transient operator (not built)
+   ├── dummy2D.cpp                            # preCICE test participant
+   ├── precice_adapter.hpp / .cpp             # preCICE wrapper
+   ├── mfem_coefficients.hpp                  # Lambda-based coefficient wrappers
+   └── debug_assert.hpp                       # Debug assertion config
+
+
+Executables
+===========
+
+.. list-table::
+   :header-rows: 1
+   :widths: 20 30 50
+
+   * - Executable
+     - Source files
+     - Description
+   * - ``flux2D``
+     - ``flux2D.cpp``, ``flux2D_solver.cpp``, ``precice_adapter.cpp``
+     - 2D axisymmetric frequency-domain Helmholtz solver. Uses ``H1`` elements
+       via ``ParSesquilinearForm``.
+   * - ``flux3D``
+     - ``flux3D.cpp``, ``flux3D_solver.cpp``, ``precice_adapter.cpp``
+     - 3D frequency-domain Helmholtz solver. Uses Nedelec (HCurl) elements
+       via ``ParSesquilinearForm``.
+   * - ``dummy2D``
+     - ``dummy2D.cpp``, ``precice_adapter.cpp``
+     - Dummy preCICE participant for standalone coupling tests.
+   * - *(not built)*
+     - ``flux3Dtransient.cpp``, ``flux3Dtransient_solver.cpp``
+     - 3D time-domain magnetic diffusion solver. Not in CMakeLists.txt.
+
+
+MFEM Classes Used
+=================
+
+.. TODO: Add detailed descriptions of each class's role.
+
+flux2D
+------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 40 60
+
+   * - MFEM Class
+     - Role
+   * - ``H1_FECollection`` / ``ParFiniteElementSpace``
+     - Primary FE space for :math:`E_\theta` (scalar, continuous)
+   * - ``ND_FECollection`` / ``ParFiniteElementSpace``
+     - HCurl space for computing :math:`\mathbf{B} = \nabla \times E`
+   * - ``L2_FECollection`` (order 0)
+     - Cell-centered space for receiving :math:`\sigma` from preCICE
+   * - ``ParSesquilinearForm``
+     - Core complex bilinear form (Hermitian convention)
+   * - ``ParComplexLinearForm``
+     - Complex-valued RHS (source term)
+   * - ``ParComplexGridFunction``
+     - Complex-valued E-field solution
+   * - ``ParDiscreteLinearOperator``
+     - Gradient operator for B-field post-processing
+
+flux3D
+------
+
+.. list-table::
+   :header-rows: 1
+   :widths: 40 60
+
+   * - MFEM Class
+     - Role
+   * - ``ND_FECollection`` / ``ParFiniteElementSpace``
+     - Primary FE space for :math:`\mathbf{E}` (Nedelec edge elements)
+   * - ``H1_FECollection`` / ``ParFiniteElementSpace``
+     - Nodal space for post-processing
+   * - ``RT_FECollection`` / ``ParFiniteElementSpace``
+     - HDiv space for :math:`\mathbf{B}` field
+   * - ``L2_FECollection`` (order 0)
+     - Cell-centered space for :math:`\sigma` from preCICE
+   * - ``ParSesquilinearForm``
+     - Core complex bilinear form (Hermitian convention)
+   * - ``ParDiscreteLinearOperator``
+     - Curl operator (HCurl |rarr| HDiv) for :math:`\mathbf{B} = \nabla \times \mathbf{E}`
+
+.. |rarr| unicode:: U+2192
+
+
+Bilinear Form Assembly
+======================
+
+.. TODO: Add detailed assembly descriptions.
+
+flux2D
+------
+
+.. code-block:: text
+
+   ParSesquilinearForm(H1, HERMITIAN)
+     Real:  DiffusionIntegrator(r)     →  ⟨r ∇u, ∇v⟩
+            MassIntegrator(1/r)         →  ⟨(1/r) u, v⟩
+     Imag:  MassIntegrator(ωμrσ)       →  ⟨ωμrσ u, v⟩
+
+flux3D
+------
+
+.. code-block:: text
+
+   ParSesquilinearForm(HCurl, HERMITIAN)
+     Real:  CurlCurlIntegrator(1/(ωμ))         →  ⟨(1/ωμ) ∇×u, ∇×v⟩
+     Imag:  VectorFEMassIntegrator(σ)           →  ⟨σ u, v⟩
+
+
+Linear Solver Strategy
+======================
+
+.. TODO: Expand with convergence details and tuning guidance.
+
+Both solvers use FGMRES (Flexible GMRES) with block-diagonal preconditioning:
+
+- **flux2D**: ``HypreBoomerAMG`` (scalar algebraic multigrid)
+- **flux3D**: ``HypreAMS`` (Auxiliary-space Maxwell Solver)
+
+The complex system is stored as a 2x2 block system (real/imaginary blocks)
+with the preconditioner applied to each block independently.
+
+
+Custom Coefficient Classes
+==========================
+
+.. TODO: Document each coefficient class.
+
+Defined in ``flux2D_solver.hpp`` / ``flux3D_solver.hpp``:
+
+- ``JouleHeatingCoefficient`` — Computes :math:`Q_J = \frac{1}{2}\sigma|E|^2`
+- ``BreCoefficient`` / ``BimCoefficient`` — Real/imaginary B-field components (2D)
+- ``LorentzFzCoefficient`` / ``LorentzFrCoefficient`` — Lorentz force components (2D)
+- ``MeshDependentCoefficient`` — Returns different values based on mesh region (3D)
+- ``LorentzFx/Fy/FzCoefficient`` — 3D Lorentz force components

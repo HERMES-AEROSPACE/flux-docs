@@ -1,0 +1,579 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Guide &mdash; FLUX 1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=80d5e7a1" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=f2a433a1"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script>window.MathJax = {"tex": {"macros": {"RR": "\\mathbb{R}", "CC": "\\mathbb{C}", "vE": "\\mathbf{E}", "vB": "\\mathbf{B}", "vJ": "\\mathbf{J}", "vF": "\\mathbf{F}", "curl": "\\nabla \\times"}}}</script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Overview" href="overview.html" />
+    <link rel="prev" title="Getting Started" href="getting_started.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            FLUX
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">User Documentation</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="getting_started.html">Getting Started</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="getting_started.html#prerequisites">Prerequisites</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="getting_started.html#required">Required</a></li>
+<li class="toctree-l3"><a class="reference internal" href="getting_started.html#optional">Optional</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="getting_started.html#building-flux">Building FLUX</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="getting_started.html#gcc-openmpi-verified">GCC + OpenMPI (verified)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="getting_started.html#intel-oneapi-future-target">Intel oneAPI (future target)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="getting_started.html#runtime-environment">Runtime Environment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting_started.html#verifying-the-build">Verifying the Build</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">User Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#running-flux2d">Running flux2D</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#command-line-options">Command-Line Options</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#example">Example</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#running-flux3d">Running flux3D</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id1">Command-Line Options</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id2">Example</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#standalone-vs-coupled-mode">Standalone vs. Coupled Mode</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#mesh-requirements">Mesh Requirements</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#flux2d">flux2D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#flux3d">flux3D</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#output-files">Output Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#run-directory-workflow">Run Directory Workflow</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Theory &amp; Physics</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="overview.html">Overview</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="overview.html#what-is-flux">What is FLUX?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="overview.html#role-in-the-multi-physics-framework">Role in the Multi-Physics Framework</a></li>
+<li class="toctree-l2"><a class="reference internal" href="overview.html#target-applications">Target Applications</a></li>
+<li class="toctree-l2"><a class="reference internal" href="overview.html#key-features">Key Features</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="physics.html">Physics &amp; Theory</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="physics.html#governing-equation">Governing Equation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="physics.html#d-axisymmetric-formulation">2D Axisymmetric Formulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="physics.html#d-formulation">3D Formulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="physics.html#computed-output-quantities">Computed Output Quantities</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="physics.html#joule-heating">Joule Heating</a></li>
+<li class="toctree-l3"><a class="reference internal" href="physics.html#lorentz-force">Lorentz Force</a></li>
+<li class="toctree-l3"><a class="reference internal" href="physics.html#magnetic-field">Magnetic Field</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="physics.html#coil-models">Coil Models</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="physics.html#point-source-model-2d">Point-Source Model (2D)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="physics.html#helical-coil-model-3d">Helical Coil Model (3D)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="physics.html#power-scaling">Power Scaling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="physics.html#references">References</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Developer Documentation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="architecture.html">Code Architecture</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="architecture.html#source-layout">Source Layout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture.html#executables">Executables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture.html#mfem-classes-used">MFEM Classes Used</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="architecture.html#flux2d">flux2D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="architecture.html#flux3d">flux3D</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="architecture.html#bilinear-form-assembly">Bilinear Form Assembly</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="architecture.html#id1">flux2D</a></li>
+<li class="toctree-l3"><a class="reference internal" href="architecture.html#id2">flux3D</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="architecture.html#linear-solver-strategy">Linear Solver Strategy</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture.html#custom-coefficient-classes">Custom Coefficient Classes</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="coupling.html">preCICE Coupling Interface</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="coupling.html#overview">Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coupling.html#exchanged-quantities">Exchanged Quantities</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="coupling.html#flux-receives">FLUX receives</a></li>
+<li class="toctree-l3"><a class="reference internal" href="coupling.html#flux-sends">FLUX sends</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="coupling.html#preciceadapter-class">PreciceAdapter Class</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coupling.html#coupling-mesh">Coupling Mesh</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coupling.html#volume-coupling-coefficient">Volume Coupling Coefficient</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coupling.html#coupling-loop-structure">Coupling Loop Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coupling.html#dummy2d-test-partner">dummy2D Test Partner</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="development.html">Development Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="development.html#build-system">Build System</a></li>
+<li class="toctree-l2"><a class="reference internal" href="development.html#code-style">Code Style</a></li>
+<li class="toctree-l2"><a class="reference internal" href="development.html#git-workflow">Git Workflow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="development.html#testing">Testing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="development.html#roadmap">Roadmap</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">API Documentation</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="api_reference.html">API Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="api_reference.html#solver-main-functions">Solver Main Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api_reference.html#coefficient-classes">Coefficient Classes</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api_reference.html#flux2d-solver-hpp">flux2D_solver.hpp</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_reference.html#flux3d-solver-hpp">flux3D_solver.hpp</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="api_reference.html#coupling-classes">Coupling Classes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api_reference.html#utility-classes">Utility Classes</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="api_doxygen.html">C++ API (Doxygen-Generated)</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="api_doxygen.html#solver-headers">Solver Headers</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api_doxygen.html#flux2d">flux2D</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv414current_sourceRK6Vector"><code class="docutils literal notranslate"><span class="pre">current_source()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv410voltage_bcRK6Vector"><code class="docutils literal notranslate"><span class="pre">voltage_bc()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv410unit_coeffRK6Vector"><code class="docutils literal notranslate"><span class="pre">unit_coeff()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv49sigmaFuncRK6Vector"><code class="docutils literal notranslate"><span class="pre">sigmaFunc()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv415sigma_conductorRK6Vector"><code class="docutils literal notranslate"><span class="pre">sigma_conductor()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv419sigma_non_conductorRK6Vector"><code class="docutils literal notranslate"><span class="pre">sigma_non_conductor()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv45rFuncRK6Vector"><code class="docutils literal notranslate"><span class="pre">rFunc()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv48rinvFuncRK6Vector"><code class="docutils literal notranslate"><span class="pre">rinvFunc()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv412two_pi_rFuncRK6Vector"><code class="docutils literal notranslate"><span class="pre">two_pi_rFunc()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv421BuildPreciceToMfemMapP7ParMeshKdKdKd"><code class="docutils literal notranslate"><span class="pre">BuildPreciceToMfemMap()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv421BuildMfemToPreciceMapRKNSt6vectorIiEE"><code class="docutils literal notranslate"><span class="pre">BuildMfemToPreciceMap()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv427BuildPreciceVertexPositionsP7ParMeshRKNSt6vectorIiEE"><code class="docutils literal notranslate"><span class="pre">BuildPreciceVertexPositions()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv433SuccessiveRefinementInterpolationRK15ParGridFunctionR15ParGridFunctionRNSt6vectorI15ParGridFunctionEE"><code class="docutils literal notranslate"><span class="pre">SuccessiveRefinementInterpolation()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv410SOLVER_TOL"><code class="docutils literal notranslate"><span class="pre">SOLVER_TOL</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv413SOLVER_MAX_IT"><code class="docutils literal notranslate"><span class="pre">SOLVER_MAX_IT</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv418SOLVER_PRINT_LEVEL"><code class="docutils literal notranslate"><span class="pre">SOLVER_PRINT_LEVEL</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv425VolumeCouplingCoefficient"><code class="docutils literal notranslate"><span class="pre">VolumeCouplingCoefficient</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv423JouleHeatingCoefficient"><code class="docutils literal notranslate"><span class="pre">JouleHeatingCoefficient</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv428TotalJouleHeatingCoefficient"><code class="docutils literal notranslate"><span class="pre">TotalJouleHeatingCoefficient</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv415rEreCoefficient"><code class="docutils literal notranslate"><span class="pre">rEreCoefficient</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv415rEimCoefficient"><code class="docutils literal notranslate"><span class="pre">rEimCoefficient</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv414BreCoefficient"><code class="docutils literal notranslate"><span class="pre">BreCoefficient</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv414BimCoefficient"><code class="docutils literal notranslate"><span class="pre">BimCoefficient</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv428AxialLorentzForceCoefficient"><code class="docutils literal notranslate"><span class="pre">AxialLorentzForceCoefficient</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv429RadialLorentzForceCoefficient"><code class="docutils literal notranslate"><span class="pre">RadialLorentzForceCoefficient</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="api_doxygen.html#flux3d">flux3D</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv414current_sourceRK6VectorR6Vector"><code class="docutils literal notranslate"><span class="pre">current_source()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv424MeshDependentCoefficient"><code class="docutils literal notranslate"><span class="pre">MeshDependentCoefficient</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv424LorentzForceCoefficientX"><code class="docutils literal notranslate"><span class="pre">LorentzForceCoefficientX</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv424LorentzForceCoefficientY"><code class="docutils literal notranslate"><span class="pre">LorentzForceCoefficientY</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv424LorentzForceCoefficientZ"><code class="docutils literal notranslate"><span class="pre">LorentzForceCoefficientZ</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="api_doxygen.html#transient-solver">Transient Solver</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="api_doxygen.html#coupling">Coupling</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api_doxygen.html#_CPPv413DataOperation"><code class="docutils literal notranslate"><span class="pre">DataOperation</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4N13DataOperation4READE"><code class="docutils literal notranslate"><span class="pre">READ</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4N13DataOperation5WRITEE"><code class="docutils literal notranslate"><span class="pre">WRITE</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="api_doxygen.html#_CPPv411PreciceMesh"><code class="docutils literal notranslate"><span class="pre">PreciceMesh</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4N11PreciceMesh11PreciceMeshEv"><code class="docutils literal notranslate"><span class="pre">PreciceMesh()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4N11PreciceMesh11PreciceMeshEKi"><code class="docutils literal notranslate"><span class="pre">PreciceMesh()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4N11PreciceMesh18SetVertexPositionsERKNSt6vectorIdEEKiRN7precice15SolverInterfaceE"><code class="docutils literal notranslate"><span class="pre">SetVertexPositions()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4NK11PreciceMesh12GetVertexIdsEv"><code class="docutils literal notranslate"><span class="pre">GetVertexIds()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4NK11PreciceMesh16NumberOfVerticesEv"><code class="docutils literal notranslate"><span class="pre">NumberOfVertices()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4NK11PreciceMesh5GetIdEv"><code class="docutils literal notranslate"><span class="pre">GetId()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4N11PreciceMesh9mesh_id_mE"><code class="docutils literal notranslate"><span class="pre">mesh_id_m</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4N11PreciceMesh12vertex_ids_mE"><code class="docutils literal notranslate"><span class="pre">vertex_ids_m</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="api_doxygen.html#_CPPv411PreciceData"><code class="docutils literal notranslate"><span class="pre">PreciceData</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4N11PreciceData11PreciceDataEv"><code class="docutils literal notranslate"><span class="pre">PreciceData()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4N11PreciceData11PreciceDataEKiK13DataOperationRK11PreciceMesh"><code class="docutils literal notranslate"><span class="pre">PreciceData()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4NK11PreciceData5GetIdEv"><code class="docutils literal notranslate"><span class="pre">GetId()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4NK11PreciceData7GetMeshEv"><code class="docutils literal notranslate"><span class="pre">GetMesh()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4NK11PreciceData10ForReadingEv"><code class="docutils literal notranslate"><span class="pre">ForReading()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4NK11PreciceData10ForWritingEv"><code class="docutils literal notranslate"><span class="pre">ForWriting()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4N11PreciceData17associated_mesh_mE"><code class="docutils literal notranslate"><span class="pre">associated_mesh_m</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4N11PreciceData9data_id_mE"><code class="docutils literal notranslate"><span class="pre">data_id_m</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4N11PreciceData16data_operation_mE"><code class="docutils literal notranslate"><span class="pre">data_operation_m</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="api_doxygen.html#_CPPv414PreciceAdapter"><code class="docutils literal notranslate"><span class="pre">PreciceAdapter</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4N14PreciceAdapter14PreciceAdapterEv"><code class="docutils literal notranslate"><span class="pre">PreciceAdapter()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4N14PreciceAdapter14PreciceAdapterERKNSt6stringERKNSt6stringEKiKi"><code class="docutils literal notranslate"><span class="pre">PreciceAdapter()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4N14PreciceAdapter10InitializeEv"><code class="docutils literal notranslate"><span class="pre">Initialize()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4N14PreciceAdapter14InitializeDataEv"><code class="docutils literal notranslate"><span class="pre">InitializeData()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4N14PreciceAdapter7AddMeshERKNSt6stringE"><code class="docutils literal notranslate"><span class="pre">AddMesh()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4N14PreciceAdapter18SetVertexPositionsERKNSt6stringERKNSt6vectorIdEE"><code class="docutils literal notranslate"><span class="pre">SetVertexPositions()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4NK14PreciceAdapter17IsCouplingOngoingEv"><code class="docutils literal notranslate"><span class="pre">IsCouplingOngoing()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4NK14PreciceAdapter10DataExistsERKNSt6stringE"><code class="docutils literal notranslate"><span class="pre">DataExists()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4N14PreciceAdapter7AddDataERKNSt6stringERKNSt6stringEK13DataOperation"><code class="docutils literal notranslate"><span class="pre">AddData()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4N14PreciceAdapter20WriteBlockScalarDataERKNSt6stringEPKd"><code class="docutils literal notranslate"><span class="pre">WriteBlockScalarData()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4NK14PreciceAdapter19ReadBlockScalarDataERKNSt6stringEPd"><code class="docutils literal notranslate"><span class="pre">ReadBlockScalarData()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4N14PreciceAdapter20WriteBlockVectorDataERKNSt6stringEPKd"><code class="docutils literal notranslate"><span class="pre">WriteBlockVectorData()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4NK14PreciceAdapter19ReadBlockVectorDataERKNSt6stringEPd"><code class="docutils literal notranslate"><span class="pre">ReadBlockVectorData()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4N14PreciceAdapter7AdvanceEKd"><code class="docutils literal notranslate"><span class="pre">Advance()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4N14PreciceAdapter8FinalizeEv"><code class="docutils literal notranslate"><span class="pre">Finalize()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4N14PreciceAdapterD0Ev"><code class="docutils literal notranslate"><span class="pre">~PreciceAdapter()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4N14PreciceAdapter11interface_mE"><code class="docutils literal notranslate"><span class="pre">interface_m</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4N14PreciceAdapter6data_mE"><code class="docutils literal notranslate"><span class="pre">data_m</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4N14PreciceAdapter8meshes_mE"><code class="docutils literal notranslate"><span class="pre">meshes_m</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4N14PreciceAdapter11dimension_mE"><code class="docutils literal notranslate"><span class="pre">dimension_m</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="api_doxygen.html#utilities">Utilities</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api_doxygen.html#_CPPv417LambdaCoefficient"><code class="docutils literal notranslate"><span class="pre">LambdaCoefficient</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4N17LambdaCoefficient17LambdaCoefficientEv"><code class="docutils literal notranslate"><span class="pre">LambdaCoefficient()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4N17LambdaCoefficient17LambdaCoefficientENSt8functionIFdRN4mfem21ElementTransformationERKN4mfem16IntegrationPointEEEE"><code class="docutils literal notranslate"><span class="pre">LambdaCoefficient()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4N17LambdaCoefficient9SetLambdaENSt8functionIFdRN4mfem21ElementTransformationERKN4mfem16IntegrationPointEEEE"><code class="docutils literal notranslate"><span class="pre">SetLambda()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4N17LambdaCoefficient4EvalERN4mfem21ElementTransformationERKN4mfem16IntegrationPointE"><code class="docutils literal notranslate"><span class="pre">Eval()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4N17LambdaCoefficient8action_mE"><code class="docutils literal notranslate"><span class="pre">action_m</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="api_doxygen.html#_CPPv423LambdaVectorCoefficient"><code class="docutils literal notranslate"><span class="pre">LambdaVectorCoefficient</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4N23LambdaVectorCoefficient23LambdaVectorCoefficientEv"><code class="docutils literal notranslate"><span class="pre">LambdaVectorCoefficient()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4N23LambdaVectorCoefficient23LambdaVectorCoefficientEKiNSt8functionIFvRN4mfem6VectorERN4mfem21ElementTransformationERKN4mfem16IntegrationPointEEEE"><code class="docutils literal notranslate"><span class="pre">LambdaVectorCoefficient()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4N23LambdaVectorCoefficient9SetLambdaEKiNSt8functionIFvRN4mfem6VectorERN4mfem21ElementTransformationERKN4mfem16IntegrationPointEEEE"><code class="docutils literal notranslate"><span class="pre">SetLambda()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4N23LambdaVectorCoefficient4EvalERN4mfem6VectorERN4mfem21ElementTransformationERKN4mfem16IntegrationPointE"><code class="docutils literal notranslate"><span class="pre">Eval()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4N23LambdaVectorCoefficient8action_mE"><code class="docutils literal notranslate"><span class="pre">action_m</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="api_doxygen.html#_CPPv423LambdaMatrixCoefficient"><code class="docutils literal notranslate"><span class="pre">LambdaMatrixCoefficient</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4N23LambdaMatrixCoefficient23LambdaMatrixCoefficientEv"><code class="docutils literal notranslate"><span class="pre">LambdaMatrixCoefficient()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4N23LambdaMatrixCoefficient23LambdaMatrixCoefficientEKiNSt8functionIFvRN4mfem11DenseMatrixERN4mfem21ElementTransformationERKN4mfem16IntegrationPointEEEE"><code class="docutils literal notranslate"><span class="pre">LambdaMatrixCoefficient()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4N23LambdaMatrixCoefficient9SetLambdaEKiNSt8functionIFvRN4mfem11DenseMatrixERN4mfem21ElementTransformationERKN4mfem16IntegrationPointEEEE"><code class="docutils literal notranslate"><span class="pre">SetLambda()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4N23LambdaMatrixCoefficient4EvalERN4mfem11DenseMatrixERN4mfem21ElementTransformationERKN4mfem16IntegrationPointE"><code class="docutils literal notranslate"><span class="pre">Eval()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4N23LambdaMatrixCoefficient8action_mE"><code class="docutils literal notranslate"><span class="pre">action_m</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="api_doxygen.html#_CPPv429MatrixGridFunctionCoefficient"><code class="docutils literal notranslate"><span class="pre">MatrixGridFunctionCoefficient</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4N29MatrixGridFunctionCoefficient29MatrixGridFunctionCoefficientEv"><code class="docutils literal notranslate"><span class="pre">MatrixGridFunctionCoefficient()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4N29MatrixGridFunctionCoefficient29MatrixGridFunctionCoefficientEKiPKN4mfem15ParGridFunctionE"><code class="docutils literal notranslate"><span class="pre">MatrixGridFunctionCoefficient()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4N29MatrixGridFunctionCoefficient4EvalERN4mfem11DenseMatrixERN4mfem21ElementTransformationERKN4mfem16IntegrationPointE"><code class="docutils literal notranslate"><span class="pre">Eval()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4N29MatrixGridFunctionCoefficient15grid_function_mE"><code class="docutils literal notranslate"><span class="pre">grid_function_m</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_doxygen.html#_CPPv4N29MatrixGridFunctionCoefficient12tmp_vector_mE"><code class="docutils literal notranslate"><span class="pre">tmp_vector_m</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">FLUX</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">User Guide</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/user_guide.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="user-guide">
+<h1>User Guide<a class="headerlink" href="#user-guide" title="Link to this heading"></a></h1>
+<section id="running-flux2d">
+<h2>Running flux2D<a class="headerlink" href="#running-flux2d" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">flux2D</span></code> solves the 2D axisymmetric frequency-domain Helmholtz equation
+using <span class="math notranslate nohighlight">\(H^1\)</span> finite elements.</p>
+<section id="command-line-options">
+<h3>Command-Line Options<a class="headerlink" href="#command-line-options" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 15.0%" />
+<col style="width: 15.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Flag</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-m</span></code></p></td>
+<td><p>(required)</p></td>
+<td><p>Path to mesh file (MFEM native or Gmsh 2.2 format)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-o</span></code></p></td>
+<td><p>1</p></td>
+<td><p>Finite element order</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-f</span></code></p></td>
+<td><p>—</p></td>
+<td><p>RF coil frequency [Hz]</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-power</span></code></p></td>
+<td><p>—</p></td>
+<td><p>Target power deposition [W]</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-nc</span></code></p></td>
+<td><p>—</p></td>
+<td><p>Number of coils</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-co_r</span></code></p></td>
+<td><p>—</p></td>
+<td><p>Coil radius [m]</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-co_loc</span></code></p></td>
+<td><p>—</p></td>
+<td><p>Axial coil positions [m] (space-separated, quoted)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-cr</span></code></p></td>
+<td><p>—</p></td>
+<td><p>Coupling region cutoff radius [m]</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-cls</span></code></p></td>
+<td><p>—</p></td>
+<td><p>Coupling region start (axial) [m]</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-cle</span></code></p></td>
+<td><p>—</p></td>
+<td><p>Coupling region end (axial) [m]</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-pr</span></code></p></td>
+<td><p>1</p></td>
+<td><p>Print interval (solver iterations between output)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-p</span></code></p></td>
+<td><p>“”</p></td>
+<td><p>preCICE configuration file (empty = standalone mode)</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="example">
+<h3>Example<a class="headerlink" href="#example" title="Link to this heading"></a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mpirun<span class="w"> </span>-np<span class="w"> </span><span class="m">4</span><span class="w"> </span>flux2D<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-m<span class="w"> </span>./icp_farfield_2D_171x51.mesh<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-cr<span class="w"> </span><span class="m">0</span>.08<span class="w"> </span>-cls<span class="w"> </span><span class="m">0</span>.0<span class="w"> </span>-cle<span class="w"> </span><span class="m">0</span>.486<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-f<span class="w"> </span><span class="m">0</span>.45e6<span class="w"> </span>-pr<span class="w"> </span><span class="m">1</span><span class="w"> </span>-power<span class="w"> </span><span class="m">50000</span>.0<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-nc<span class="w"> </span><span class="m">6</span><span class="w"> </span>-co_r<span class="w"> </span><span class="m">0</span>.1085<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-co_loc<span class="w"> </span><span class="s1">&#39;0.1 0.15 0.2 0.25 0.3 0.35&#39;</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="running-flux3d">
+<h2>Running flux3D<a class="headerlink" href="#running-flux3d" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">flux3D</span></code> solves the 3D frequency-domain Helmholtz equation using Nedelec
+(H(curl)) edge elements.</p>
+<section id="id1">
+<h3>Command-Line Options<a class="headerlink" href="#id1" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 15.0%" />
+<col style="width: 15.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Flag</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-m</span></code></p></td>
+<td><p>(required)</p></td>
+<td><p>Path to 3D mesh file (tetrahedral elements)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-o</span></code></p></td>
+<td><p>1</p></td>
+<td><p>Finite element order</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-f</span></code></p></td>
+<td><p>—</p></td>
+<td><p>RF coil frequency [Hz]</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-power</span></code></p></td>
+<td><p>—</p></td>
+<td><p>Target power deposition [W]</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-cr</span></code></p></td>
+<td><p>—</p></td>
+<td><p>Coupling region cutoff radius [m]</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-cls</span></code></p></td>
+<td><p>—</p></td>
+<td><p>Coupling region start (axial) [m]</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-cle</span></code></p></td>
+<td><p>—</p></td>
+<td><p>Coupling region end (axial) [m]</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-pr</span></code></p></td>
+<td><p>1</p></td>
+<td><p>Print interval</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-p</span></code></p></td>
+<td><p>“”</p></td>
+<td><p>preCICE configuration file (empty = standalone mode)</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The 3D coil geometry (helical coil, Plasmatron X) is currently hardcoded
+in the source. There are no CLI flags for coil position or geometry in
+<code class="docutils literal notranslate"><span class="pre">flux3D</span></code>.</p>
+</div>
+</section>
+<section id="id2">
+<h3>Example<a class="headerlink" href="#id2" title="Link to this heading"></a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mpirun<span class="w"> </span>-np<span class="w"> </span><span class="m">4</span><span class="w"> </span>flux3D<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-m<span class="w"> </span>./cylinder_3D.msh<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-cr<span class="w"> </span><span class="m">0</span>.05<span class="w"> </span>-cls<span class="w"> </span><span class="m">0</span>.0<span class="w"> </span>-cle<span class="w"> </span><span class="m">0</span>.35<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-f<span class="w"> </span><span class="m">2</span>.1e6<span class="w"> </span>-power<span class="w"> </span><span class="m">100000</span>.0<span class="w"> </span>-pr<span class="w"> </span><span class="m">1</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="standalone-vs-coupled-mode">
+<h2>Standalone vs. Coupled Mode<a class="headerlink" href="#standalone-vs-coupled-mode" title="Link to this heading"></a></h2>
+<p>Both <code class="docutils literal notranslate"><span class="pre">flux2D</span></code> and <code class="docutils literal notranslate"><span class="pre">flux3D</span></code> can run in two modes:</p>
+<dl class="simple">
+<dt><strong>Standalone</strong> (no preCICE):</dt><dd><p>Omit the <code class="docutils literal notranslate"><span class="pre">-p</span></code> flag. Electrical conductivity <span class="math notranslate nohighlight">\(\sigma\)</span> is set by the
+hardcoded <code class="docutils literal notranslate"><span class="pre">sigmaFunc()</span></code> profile (uniform value in the coupling region,
+air elsewhere). The solver executes a single solve.</p>
+</dd>
+<dt><strong>Coupled</strong> (with preCICE):</dt><dd><p>Provide <code class="docutils literal notranslate"><span class="pre">-p</span> <span class="pre">precice-config.xml</span></code>. The solver receives <span class="math notranslate nohighlight">\(\sigma\)</span> from
+the flow solver (HEGEL) and sends back Joule heating and Lorentz force at
+each coupling iteration.</p>
+</dd>
+</dl>
+</section>
+<section id="mesh-requirements">
+<h2>Mesh Requirements<a class="headerlink" href="#mesh-requirements" title="Link to this heading"></a></h2>
+<section id="flux2d">
+<h3>flux2D<a class="headerlink" href="#flux2d" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>2D meshes in MFEM native (<code class="docutils literal notranslate"><span class="pre">.mesh</span></code>) or Gmsh 2.2 (<code class="docutils literal notranslate"><span class="pre">.msh</span></code>) format</p></li>
+<li><p>Triangular or quadrilateral elements</p></li>
+<li><p>Boundary attributes must be defined (all boundaries get homogeneous Dirichlet BC)</p></li>
+</ul>
+</section>
+<section id="flux3d">
+<h3>flux3D<a class="headerlink" href="#flux3d" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>3D meshes with tetrahedral elements</p></li>
+<li><p>Gmsh 2.2 (<code class="docutils literal notranslate"><span class="pre">.msh</span></code>) or MFEM native format</p></li>
+<li><p>The mesh domain must enclose the helical coil geometry</p></li>
+<li><p>Boundary attributes required for essential BC enforcement</p></li>
+</ul>
+</section>
+</section>
+<section id="output-files">
+<h2>Output Files<a class="headerlink" href="#output-files" title="Link to this heading"></a></h2>
+<p>Both solvers write ParaView-compatible output to <code class="docutils literal notranslate"><span class="pre">ParaView/flux2D/</span></code> or
+<code class="docutils literal notranslate"><span class="pre">ParaView/flux3D/</span></code> in VTU format. Output fields include:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">E_re</span></code>, <code class="docutils literal notranslate"><span class="pre">E_im</span></code> — Real and imaginary parts of the electric field</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">B_re</span></code>, <code class="docutils literal notranslate"><span class="pre">B_im</span></code> — Real and imaginary parts of the magnetic field</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">W</span></code> — Joule heating (<span class="math notranslate nohighlight">\(Q_J\)</span>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Fx</span></code>, <code class="docutils literal notranslate"><span class="pre">Fy</span></code> (2D) or <code class="docutils literal notranslate"><span class="pre">Fx</span></code>, <code class="docutils literal notranslate"><span class="pre">Fy</span></code>, <code class="docutils literal notranslate"><span class="pre">Fz</span></code> (3D) — Lorentz force components</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">sigma</span></code> — Electrical conductivity field</p></li>
+</ul>
+</section>
+<section id="run-directory-workflow">
+<h2>Run Directory Workflow<a class="headerlink" href="#run-directory-workflow" title="Link to this heading"></a></h2>
+<p>Keep the source repository clean — run simulations in a separate directory:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mkdir<span class="w"> </span>-p<span class="w"> </span>~/WORKSPACE/FLUX_RUNS/&lt;case_name&gt;
+<span class="nb">cd</span><span class="w"> </span>~/WORKSPACE/FLUX_RUNS/&lt;case_name&gt;
+
+<span class="c1"># Symlink the binary (rebuilds pick up automatically)</span>
+ln<span class="w"> </span>-s<span class="w"> </span>/path/to/flux/build/flux2D<span class="w"> </span>./flux2D
+
+<span class="c1"># Copy mesh and input files, then run</span>
+mpirun<span class="w"> </span>-np<span class="w"> </span>N<span class="w"> </span>./flux2D<span class="w"> </span>-m<span class="w"> </span>./mesh.msh<span class="w"> </span><span class="o">[</span>options...<span class="o">]</span>
+</pre></div>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="getting_started.html" class="btn btn-neutral float-left" title="Getting Started" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="overview.html" class="btn btn-neutral float-right" title="Overview" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, CHESS Group, University of California Irvine.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
